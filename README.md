@@ -12,4 +12,6 @@
 
 مخططات الشوارع والمباني © مساهمو [OpenStreetMap](https://www.openstreetmap.org/copyright). محرك العرض [three.js](https://threejs.org) برخصة MIT.
 
+أصوات الكلام مولّدة بنموذجي [dii](https://huggingface.co/OpenVoiceOS/phoonnx_ar-SA_dii_espeak) و[miro](https://huggingface.co/OpenVoiceOS/phoonnx_ar-SA_miro_espeak) من OpenVoiceOS برخصة CC BY-NC-SA 4.0 (استخدام غير تجاري). فك الضغط على المتصفحات القديمة: [fflate](https://github.com/101arrowz/fflate) برخصة MIT.
+
 إعداد: أ. فهد الشيخي
