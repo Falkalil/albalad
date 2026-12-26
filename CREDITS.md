@@ -10,6 +10,8 @@
 | أصوات الكلام (dii وmiro) | OpenVoiceOS | CC BY-NC-SA 4.0 (غير تجاري) |
 | فك الضغط fflate | https://github.com/101arrowz/fflate | MIT |
 | تبسيط مجسمات البعيدين (أثناء البناء) | meshoptimizer — https://github.com/zeux/meshoptimizer | MIT |
+| خامات 2048 القريبة: coral_fort_wall_02، white_rough_plaster، dark_wood، green_rough_planks، cobblestone_pavement، asphalt_02، granite_tile_04 | Poly Haven — https://polyhaven.com/textures | CC0 |
+| ضغط الخامات KTX2 وفكها (Basis Universal transcoder) | https://github.com/BinomialLLC/basis_universal و https://github.com/KhronosGroup/KTX-Software | Apache-2.0 |
 | إرشادات الرسم | مهارات CloudAI-X/threejs-skills وFreekHeijting/Three.js-Claude-Skill-Package وMuzaqil555/game-for-ai | MIT |
 
 السيارات والرواشين وبيت نصيف وبقية المباني مجسمات مبنية خصيصًا للعبة.
