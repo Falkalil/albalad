@@ -1,0 +1,15 @@
+# مصادر «مشوار في البلد» وتراخيصها
+
+| العنصر | المصدر | الترخيص |
+|---|---|---|
+| محرك العرض three.js r128 | https://threejs.org | MIT |
+| الشوارع ومخططات المباني | مساهمو OpenStreetMap — https://www.openstreetmap.org/copyright | ODbL |
+| خامات الجدران والأرضيات والخشب | Poly Haven — https://polyhaven.com | CC0 |
+| السماء والإضاءة المحيطة HDR: kloofendal_48d_partly_cloudy_puresky (نهار)، belfast_sunset_puresky (غروب)، kloppenheim_02_puresky (ليل) | Poly Haven — https://polyhaven.com/hdris | CC0 |
+| الناس وحركتهم | Microsoft Rocketbox — https://github.com/microsoft/Microsoft-Rocketbox | MIT |
+| أصوات الكلام (dii وmiro) | OpenVoiceOS | CC BY-NC-SA 4.0 (غير تجاري) |
+| فك الضغط fflate | https://github.com/101arrowz/fflate | MIT |
+| تبسيط مجسمات البعيدين (أثناء البناء) | meshoptimizer — https://github.com/zeux/meshoptimizer | MIT |
+| إرشادات الرسم | مهارات CloudAI-X/threejs-skills وFreekHeijting/Three.js-Claude-Skill-Package وMuzaqil555/game-for-ai | MIT |
+
+السيارات والرواشين وبيت نصيف وبقية المباني مجسمات مبنية خصيصًا للعبة.
