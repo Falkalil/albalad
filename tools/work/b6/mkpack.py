@@ -12,7 +12,7 @@ def enci(a):
 def reorder(g):
     """ترتيب الرؤوس حسب أول ظهور في الأوجه"""
     raw=lambda k,t:np.frombuffer(base64.b64decode(g[k]),t)
-    i=raw('i','<u4' if g['w'] else '<u2').astype(np.int64);_,f=np.unique(i,return_index=True);o=i[np.sort(f)];inv=np.empty(i.max()+1,np.int64);inv[o]=np.arange(len(o));p=raw('p','<u2').reshape(-1,3)[o];r=dict(m=g['m'],w=g['w'],N=len(o),I=len(i),i=inv[i],p=p,n=raw('n','i1').reshape(-1,3)[o],c=raw('c','u1').reshape(-1,3)[o],u=raw('u','<i2').reshape(-1,2)[o]);r['e']=raw('e','u1').reshape(-1,3)[o] if g.get('e') else None;r['j']=inv[raw('j','<u4' if g['w'] else '<u2').astype(np.int64)] if g.get('j') else None;return r
+    i=raw('i','<u4' if g['w'] else '<u2').astype(np.int64);al=np.concatenate([i,raw('j','<u4' if g['w'] else '<u2').astype(np.int64)]) if g.get('j') else i;_,f=np.unique(al,return_index=True);o=al[np.sort(f)];inv=np.empty(al.max()+1,np.int64);inv[o]=np.arange(len(o));p=raw('p','<u2').reshape(-1,3)[o];r=dict(m=g['m'],w=g['w'],N=len(o),I=len(i),i=inv[i],p=p,n=raw('n','i1').reshape(-1,3)[o],c=raw('c','u1').reshape(-1,3)[o],u=raw('u','<i2').reshape(-1,2)[o]);r['e']=raw('e','u1').reshape(-1,3)[o] if g.get('e') else None;r['j']=inv[raw('j','<u4' if g['w'] else '<u2').astype(np.int64)] if g.get('j') else None;return r
 class Pk:
     def __init__(s):s.b=[];s.n=0;s.meta={}
     def put(s,b):o=s.n;s.b.append(b);s.n+=len(b);return o
