@@ -1,14 +1,25 @@
 function itex(k,srgb=true,wrap=true){const sh=k.startsWith('p_');if(sh&&TCACHE[k])return TCACHE[k];const t=itex0(k,srgb,wrap);if(sh)TCACHE[k]=t;return t}
 function itex0(k,srgb=true,wrap=true){const q=IMG[k];if(q&&q.ktx){const c=k+srgb;if(TCACHE[c])return TCACHE[c];const t=TCACHE[c]=new T.CompressedTexture(null,q.width,q.height,q.fmt||T.RGBAFormat);if(!q.fmt){t.isCompressedTexture=false;t.isDataTexture=true;t.image={data:q.mips[0].data,width:q.width,height:q.height};t.generateMipmaps=true}else ktxTex_(t,q);if(LTX.includes(k.replace(/_[neo]$/,'')))(LTS[k]||(LTS[k]=[])).push(t);t.k_=k;t.wrapS=t.wrapT=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;t.anisotropy=aniso;if(srgb)t.encoding=T.sRGBEncoding;t.needsUpdate=true;return t}const t=new T.Texture(IMG[k]);if(LTX.includes(k.replace(/_[neo]$/,'')))(LTS[k]||(LTS[k]=[])).push(t);t.wrapS=t.wrapT=wrap?T.RepeatWrapping:T.ClampToEdgeWrapping;t.anisotropy=aniso;if(srgb)t.encoding=T.sRGBEncoding;t.needsUpdate=true;return t}
 // حبيبات الحجر الدقيقة وتفاوت اللون الواسع: تُضاف فوق كل خامة حسب موضعها في العالم
-const DU={};function detail(m,amp=1,macro=1){if(!m.roughnessMap&&m.map&&m.map.k_&&IMG[m.map.k_+'_o'])m.roughnessMap=itex(m.map.k_+'_o',false);m.onBeforeCompile=sh=>{sh.uniforms.gr=DU.gr||(DU.gr={value:itex('grain',false)});for(const k of['dCoral','dPlas','dWood'])sh.uniforms[k]=DU[k]||(DU[k]={value:itex(k,false)});sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;varying vec3 vWN;').replace('#include <fog_vertex>',`#include <fog_vertex>
+/* بروز حقيقي قرب الكاميرا (parallax occlusion): الشعاع يمشي داخل خريطة ارتفاع حتى يصطدم بالحجر، ثم شعاع ثانٍ نحو الشمس يعطي ظل الفواصل.
+   الأرض: خريطة ارتفاع خامتها (pg = [الاسم، العمق بالمتر]). الجدران: خريطة الحجر المرجاني hCoral. يعمل في الوضوح العالي فقط (POMU، انظر pomSet) */
+const POMU={value:0};function hTex(k){const t=itex(k,false);t.format=T.LuminanceFormat;return t}
+const POMF=`uniform sampler2D pmH;uniform float pmK;float pmS=1.;
+float pmR(inout vec2 p,vec2 dp,float lod,float j,vec2 ds,float k){float n=${MOB?'9.':'14.'},st=1./n,h=1.,a=0.,b=0.;vec2 q=p,o=p;float ph=1.;q+=dp*st*j;h=1.-st*j;for(int i=0;i<${MOB?9:14};i++){a=textureLod(pmH,q,lod).x;if(a>=h)break;o=q;ph=h;b=a;q+=dp*st;h-=st;}
+float d1=a-h,d0=ph-b;float w=clamp(d1/max(d1+d0,1e-4),0.,1.);p=mix(q,o,w);h=mix(h,ph,w);float s=0.;if(k>0.)for(int i=1;i<=${MOB?4:6};i++){float t=(float(i)-.5*j)/${MOB?'4.':'6.'};s=max(s,textureLod(pmH,p+ds*t*(1.-h),lod).x-h-(1.-h)*t);}pmS=mix(1.,1.-smoothstep(.02,.22,s),k);return h;}
+`;
+const DU={};function detail(m,amp=1,macro=1){const pg=LITE?null:{sett:['hSett',.030],pave:['hPave',.011],conc:['hConc',.011]}[m.map&&m.map.k_]||null,wl=!pg&&!LITE&&amp>=.55;if(!m.roughnessMap&&m.map&&m.map.k_&&IMG[m.map.k_+'_o'])m.roughnessMap=itex(m.map.k_+'_o',false);m.onBeforeCompile=sh=>{sh.uniforms.gr=DU.gr||(DU.gr={value:itex('grain',false)});if(pg||wl){const k=pg?pg[0]:'hCoral';sh.uniforms.pmH=DU[k]||(DU[k]={value:hTex(k)});sh.uniforms.pmK=POMU}for(const k of['dCoral','dPlas','dWood'])sh.uniforms[k]=DU[k]||(DU[k]={value:itex(k,false)});sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;varying vec3 vWN;').replace('#include <fog_vertex>',`#include <fog_vertex>
 vec4 wq=vec4(transformed,1.);vec3 wn=objectNormal;
 #ifdef USE_INSTANCING
 wq=instanceMatrix*wq;wn=mat3(instanceMatrix)*wn;
 #endif
 vWP=(modelMatrix*wq).xyz;vWN=mat3(modelMatrix)*wn;`);
  sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
-uniform sampler2D gr,dCoral,dPlas,dWood;varying vec3 vWP;varying vec3 vWN;vec3 dG;float dF,mM,aoO=1.,wdG=0.;`).replace('#include <map_fragment>',`#include <map_fragment>
+uniform sampler2D gr,dCoral,dPlas,dWood;varying vec3 vWP;varying vec3 vWN;vec3 dG;float dF,mM,aoO=1.,wdG=0.;${pg||wl?POMF:''}`).replace('#include <uv_pars_fragment>',pg?'#include <uv_pars_fragment>\nvec2 uv0_(){return vUv;}vec2 pUv;\n#define vUv pUv':'#include <uv_pars_fragment>').replace('#include <map_fragment>',`${pg?`pUv=uv0_();{vec3 px=dFdx(vWP),py=dFdy(vWP);vec2 ux=dFdx(pUv),uy=dFdy(pUv);vec3 Vw=cameraPosition-vWP;float D=length(Vw);Vw/=D;float fk=pmK*(1.-smoothstep(${MOB?'6.,11.':'9.,17.'},D))*step(.9,abs(vWN.y));
+if(fk>.01){vec3 N=vec3(0.,1.,0.),ka=cross(py,N),kb=cross(N,px);float dt=dot(px,ka);if(abs(dt)>1e-9){vec3 L=(vec4(directionalLights[0].direction,0.)*viewMatrix).xyz;float H=${pg[1].toFixed(3)}*fk;vec3 A=-vec3(Vw.x,0.,Vw.z)/max(Vw.y,.30)*H,S=vec3(L.x,0.,L.z)/max(L.y,.22)*H;
+vec2 dp=(ux*dot(A,ka)+uy*dot(A,kb))/dt,ds=(ux*dot(S,ka)+uy*dot(S,kb))/dt;float ld=max(0.,.5*log2(max(dot(ux,ux),dot(uy,uy))*1048576.)-.5),j=fract(52.9829189*fract(dot(gl_FragCoord.xy+shJ,vec2(.06711056,.00583715))));
+float h=pmR(pUv,dp,ld,j,ds,fk);aoO*=mix(1.,.45+.55*smoothstep(0.,.75,h),fk);}}}
+`:''}#include <map_fragment>
 ${LITE?'dG=vec3(0.);dF=0.;{float M=texture2D(gr,vWP.xz*.0063+.3,4.).x-.5;mM=M*.8;diffuseColor.rgb*=1.+M*'+(macro*1.2).toFixed(2)+';}':`{vec3 an=abs(vWN);vec2 q=an.y>.6?vWP.xz*vec2(1.,-1.):an.x>an.z?vec2(vWP.z*-sign(vWN.x),vWP.y):vec2(vWP.x*sign(vWN.z),vWP.y);dF=1.-smoothstep(5.,24.,length(vWP-cameraPosition));
 dG=texture2D(gr,q*1.15).xyz-.502;vec3 d2=texture2D(gr,q*4.1+.37).xyz-.502;dG=dG*.75+d2*.6*(1.-smoothstep(2.,9.,length(vWP-cameraPosition)));
 float dQ=length(vWP-cameraPosition)+(${amp.toFixed(2)}<.55?99.:0.);
@@ -28,6 +39,8 @@ sn=smoothstep(.20,.36,st)*(1.-wd);
 sn=0.;
 #endif
 float fd=1.-smoothstep(${MOB?"9.,20.":"16.,34."},dQ);
+${wl?`float pf=sn*pmK*(1.-smoothstep(${MOB?'5.,10.':'8.,15.'},dQ));if(pf>.03){vec3 wN=normalize(vWN),Tn=normalize(cross(vec3(0.,1.,0.),wN)),Vw=normalize(cameraPosition-vWP),L=(vec4(directionalLights[0].direction,0.)*viewMatrix).xyz;float H=.042*.42*pf,ln=dot(L,wN);
+vec2 p2=q*.42,dp=-vec2(dot(Vw,Tn),Vw.y)/max(dot(Vw,wN),.34)*H,ds=vec2(dot(L,Tn),L.y)/max(ln,.25)*H;float j=fract(52.9829189*fract(dot(gl_FragCoord.xy+shJ,vec2(.06711056,.00583715)))),ld=max(0.,log2(max(dQ,.2)*.42*1024.*.0016));float h=pmR(p2,dp,ld,j,ds,ln>.02?pf:0.);q=p2/.42;aoO*=mix(1.,.50+.50*smoothstep(0.,.6,h),pf);}`:''}
 vec3 a=texture2D(dCoral,q*.42).xyz,b=texture2D(dPlas,q*.37+.31).xyz,w=texture2D(dWood,q*vec2(1.7,.55)).xyz;float pw=smoothstep(.025,.07,st);
 #ifndef USE_MAP
 pw*=.7;
@@ -38,9 +51,9 @@ float M=texture2D(gr,(vWP.xz+vWP.y*.7)*.021,3.).x*.5+texture2D(gr,(vWP.xz-vWP.y*
 {vec4 o_=texture2D(roughnessMap,vUv);aoO*=o_.r;roughnessFactor=o_.a;}roughnessFactor=clamp(roughnessFactor-(mM*.45+dG.x*.40*dF)*step(.25,roughnessFactor)-wdG*.12,.07,1.);
 #else
 roughnessFactor=clamp(roughnessFactor-mM*.55-dG.x*.45*dF-wdG*.20,.30,1.);
-#endif`).replace('#include <aomap_fragment>','#include <aomap_fragment>\nreflectedLight.indirectDiffuse*=mix(1.,aoO,.75);reflectedLight.directDiffuse*=mix(1.,aoO,.30);reflectedLight.indirectSpecular*=aoO*aoO;reflectedLight.directSpecular*=aoO;')
+#endif`).replace('#include <aomap_fragment>','#include <aomap_fragment>\nreflectedLight.indirectDiffuse*=mix(1.,aoO,.75);reflectedLight.directDiffuse*=mix(1.,aoO,.30);reflectedLight.indirectSpecular*=aoO*aoO;reflectedLight.directSpecular*=aoO;'+(pg||wl?'reflectedLight.directDiffuse*=pmS;reflectedLight.directSpecular*=pmS;':''))
  .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-${LITE?'':`{vec3 wN=normalize(vWN);vec3 B=abs(wN.y)>.6?vec3(0.,0.,-1.):vec3(0.,1.,0.);vec3 Tn=normalize(cross(B,wN));normal=normalize(normal+(viewMatrix*vec4((Tn*dG.y+B*dG.z)*1.1*dF*${amp.toFixed(2)},0.)).xyz);}`}`)};m.customProgramCacheKey=()=>'dt'+amp+macro;return m}
+${LITE?'':`{vec3 wN=normalize(vWN);vec3 B=abs(wN.y)>.6?vec3(0.,0.,-1.):vec3(0.,1.,0.);vec3 Tn=normalize(cross(B,wN));normal=normalize(normal+(viewMatrix*vec4((Tn*dG.y+B*dG.z)*1.1*dF*${amp.toFixed(2)},0.)).xyz);}`}`)};m.customProgramCacheKey=()=>'dt'+amp+macro+(pg?pg[0]:wl?'w':'');return m}
 function pbr(k,{dt=1,...o}={}){const m=detail(new T.MeshStandardMaterial(Object.assign({map:itex(k),normalMap:LITE?null:itex(k+'_n',false),roughness:.88,metalness:0,vertexColors:true,envMapIntensity:.5,shadowSide:T.DoubleSide},o)),dt);if(IMG[k+'_o'])m.roughnessMap=itex(k+'_o',false);if(IMG[k+'_e']){m.emissiveMap=itex(k+'_e');m.emissive=new T.Color(0,0,0);night.push(m)}return m}
 function signed(k,off){const i=IMG[k],[c,g]=cv(i.width,i.height);g.drawImage(i,0,0);g.textAlign='center';g.textBaseline='middle';const px=i.width/32;g.font=`${px*.42|0}px Lalezar, Tahoma`;for(let b=0;b<8;b++){const x=(b+.5)*4*px,y=(4.2-3.35)/4.2*i.height,d=g.getImageData(x-px,y,1,1).data,l=d[0]+d[1]+d[2]>420;g.save();g.translate(x,y);g.scale(i.height/i.width*32/4.2<1?1:1,1);g.fillStyle=l?'#5a2018':'#f3e6c8';g.fillText(SIGN[(b+off)%16],0,0,px*2.9);g.restore()}const t=tex(c);return t}
 function paving(k){return itex(k)}

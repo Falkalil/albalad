@@ -5,7 +5,7 @@ T1=['w0','w1','w3','g0','g1','g2','ros','mA','mB','mC','mG'];E=['core.bin']+[f'p
 E+=[k+x+'.webp' for k in T1 for x in('','_n','_e')]+[k+'.webp' for k in 'sett sett_n asph asph_n pave pave_n conc conc_n grass grass_n sky0 sky1 sky2 mh skh veg palm2 leaf grain dCloth gia gib gic p_vend'.split()]
 E+=['basis.wasm','stc.webp','w0_t.webp','w1_t.webp','w3_t.webp','g0_t.webp']+[f'k0{x}.ktx2' for x in('','_n','_e','_o')]
 KX=lambda L:[q for k in L for q in(([k[:-5]+'.ktx2'] if k[:-5]+'.ktx2' in M else [k])+([k[:-5]+'_o.ktx2'] if k.endswith('.webp') and k[:-5]+'_o.ktx2' in M else []))]
-E+=['dCoral.webp','dPlas.webp','dWood.webp'];E=KX(E)
+E+=['hSett.webp','hPave.webp','hConc.webp','hCoral.webp'];E+=['dCoral.webp','dPlas.webp','dWood.webp'];E=KX(E)
 L='lm_cafe.bin p_boy.bin p_boy.webp p_boy_n.webp p_sred.bin p_sbare.bin p_girl.bin p_girl.webp p_girl_n.webp lm_qazzaz.bin lm_kiosk.bin | p_swhite.bin p_sold.bin cat.bin cat0.webp cat1.webp cat2.webp cat3.webp p_scasual.bin p_casual.bin p_casual.webp p_casual_n.webp mP* mQ* mK* mS* | lm_souq.bin lm_gate.bin lm_mahmal.bin | lm_ittihad.bin lm_bay.bin lm_juffali.bin lm_falah.bin p_work.bin p_work.webp p_work_n.webp mO* mH* mJ* queen* | p_niqab.bin p_niqab.webp p_niqab_n.webp lm_museum.bin lm_ncb.bin lm_garage.bin lm_corniche.bin p_taupe.bin p_taupe.webp p_taupe_n.webp p_hood.bin p_hood.webp p_hood_n.webp | lm_era.bin p_ihram.bin p_ihram.webp p_ihram_n.webp'
 G=[]
 for g in L.split('|'):
