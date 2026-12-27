@@ -6,8 +6,8 @@ from playwright.sync_api import sync_playwright as PW
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));O=R+'/tools/out/';os.makedirs(O,exist_ok=True);E=[];t0=time.time()
 # الاسم، المعلم (المفتاح في الخريطة)، الدوران، الساعة
 SPOTS=[('nasif','بيت نصيف',0,9),('qazzaz','برحة قزاز',.6,9),('baik','البيك',0,17.8),('makkah','باب مكة',0,20.5)]
-# خطأ قديم معروف في اللعبة نفسها: 13 قطعة قماش (خامة lmfabric) لا تُرسم لأن خامتها لا تمر على giHook. احذف السطر بعد إصلاحه
-KNOWN={'qazzaz':1282};NOTE=[]
+# أخطاء قديمة معروفة: {'الموقع': رمز الخطأ}
+KNOWN={};NOTE=[]
 class H(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
 S=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=R));threading.Thread(target=S.serve_forever,daemon=True).start();U=f'http://127.0.0.1:{S.server_port}/'
