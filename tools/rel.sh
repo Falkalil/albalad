@@ -11,5 +11,5 @@ fi
 [ -n "$1" ] || { echo 'اكتب رسالة: bash tools/rel.sh "ما تغيّر"'; exit 1; }
 [ "$B" != main ] || { echo "اعمل في فرع، لا في main مباشرة"; exit 1; }
 python3 tools/build.py; python3 tools/test/quick.py; git add -A
-if git diff --cached --name-only | grep -iE '(p_hero|uploads/|private/|\.heic$|\.(jpe?g|png)$)' | grep -v '^og\.jpg$'; then echo "صور ضمن الرفع. راجعها أولًا"; git reset -q; exit 1; fi
+if git diff --cached --name-only | grep -iE '(p_hero|uploads/|private/|\.heic$|\.(jpe?g|png)$)' | grep -vE '^(og\.jpg|icon-(180|192|512|mask)\.png)$'; then echo "صور ضمن الرفع. راجعها أولًا"; git reset -q; exit 1; fi
 $G commit -qm "$1"; git push -u origin "$B"; git log --oneline -1

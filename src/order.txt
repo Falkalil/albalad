@@ -5,6 +5,7 @@ page/body.html
 core/base.js
 buildings/drawn-textures.js
 core/loader.js
+ui/install.js
 buildings/materials.js
 lighting/renderer.js
 lighting/baked-gi.js
