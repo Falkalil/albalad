@@ -7,7 +7,7 @@ function play(dt,t){if(playing)dayStep(dt);near_.length=0;mov.length=0;for(const
   // عمود الدلالة والأكياس
   tgt=MS.now?MS.target(P):null;const g=tgt||(MS.done.has('saleh1')||ERA?null:saleh),far_=g?Math.hypot(g.x-P.x,g.y-P.y):0;beam.visible=!DRN&&!!g&&far_<260&&(g!==saleh||far_>3);if(g){const w=MS.now&&MS.now.i===2?5:.55;beam.position.set(g.x,w>1?4:3.2,-g.y);beam.scale.set(w,w>1?8:6.4,w);beam.material.opacity=.5+.18*Math.sin(t*3)}
   let n=0;if(MS.now&&MS.now.m.id==='saleh1'&&MS.now.i===0)for(const s of SACK)if(!MS.now.got.has(s.id)){O.position.set(s.x,.25+.08*Math.sin(t*2.4+s.x),-s.y);O.rotation.set(0,t*1.2,0);O.scale.setScalar(1);O.updateMatrix();sackM.setMatrixAt(n++,O.matrix)}sackM.count=n;sackM.instanceMatrix.needsUpdate=true;
-  ctxT-=dt;if(ctxT<0){ctxT=.2;if(!INS)trimRoute();
+  ctxT-=dt;if(ctxT<0){ctxT=.2;if(!INS)trimRoute();if(!INS&&!RF&&!DRN&&!SWG&&!car&&camHit(P.x,P.y)){const q=clearSpot(P.x,P.y);P.x=SM.x=q.x;P.y=SM.y=q.y}
    // سيارة تركها اللاعب في عرض الطريق: تُرفع حين يبتعد عنها
    for(const c of TR.cars)if(c.wait>7&&c.why==='person'){const i=free_.findIndex(f=>Math.hypot(f.x-c.x,f.y-c.y)<8.5);if(i>=0&&(Math.hypot(free_[i].x-P.x,free_[i].y-P.y)>60||!sightQ(free_[i].x,free_[i].y)&&Math.hypot(free_[i].x-P.x,free_[i].y-P.y)>18)){dropSolid(free_[i].solid);free_.splice(i,1);break}}
    if(MS.now&&!INS)reroute();

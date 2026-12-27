@@ -88,6 +88,7 @@ modes/story-missions.js
 buildings/interiors.js
 buildings/nasif-floors.js
 buildings/interiors-doors.js
+core/warm-up.js
 core/play-step.js
 core/frame-loop.js
 core/save-boot.js
