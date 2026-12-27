@@ -5,8 +5,8 @@ const JF=(()=>{const a=-7*PI/180,c=Math.cos(a),s=Math.sin(a);return (u,v)=>[-229
  WALK.push([[...JF(56,-14),...JF(50,20),...JF(48,56),...JF(47,68)],5],[[...JF(-3,-22),...JF(20,-16),...JF(44,-18),...JF(56,-24)],7],[[...JF(56,-24),...JF(13,-5.5)],2.4],[[...JF(-8,62),...JF(-8,20),...JF(-7,-16)],3],[[-203,498,...TUN[0],...TUN[1],-128,474],2.6],[[-203,498,...TUN[0],...TUN[1],-128,474],2.6],[[-222,492,-203,500,-180,535],3],[[-128,474,-112,478,-98,505],3])}
 function buildBayGround(lay,pm){const c=itex('sett'),n=itex('sett_n',false),V2=(o,k,y,z,u)=>lay([o],pm(Object.assign({polygonOffsetUnits:-7},k)),y,z,u);
   V2([RING.bay.plaza],{map:c,normalMap:n,color:0xb8917c,roughness:.8},.011,.55,2.5);V2([RING.bay.square],{map:c,normalMap:n,color:0xc4b5a2,roughness:.8},.011,.55,2.5);
-  const [k,g]=cv(256,256);g.fillStyle='#74844a';g.fillRect(0,0,256,256);noise(g,256,256,3000,.34,'34,52,18','150,166,92');const gr=tex(k);V2([RING.bay.island],{map:gr,color:0xa8ac98},.013,.56,5);
-  V2([circ(...FNT,13)],{map:c,normalMap:n,color:0xf0e0cc,roughness:.8,polygonOffsetUnits:-10},.016,.6,2.5);BEDS.forEach(b=>V2([b],{map:gr,color:0x8a8a74,polygonOffsetUnits:-10},.016,.6,4))}
+  const [k,g]=cv(256,256);g.fillStyle='#74844a';g.fillRect(0,0,256,256);noise(g,256,256,3000,.34,'34,52,18','150,166,92');const gr=tex(k);V2([RING.bay.island],{map:gr,color:0xa8ac98,opacity:0},.013,.56,5);
+  V2([circ(...FNT,13)],{map:c,normalMap:n,color:0xf0e0cc,roughness:.8,polygonOffsetUnits:-10},.016,.6,2.5);BEDS.forEach(b=>V2([b],{map:gr,color:0x8a8a74,opacity:0,polygonOffsetUnits:-10},.016,.6,4))}
 const circ=(x,y,r,n=40)=>Array.from({length:n},(_,i)=>[x+r*Math.cos(i*2*PI/n),y+r*Math.sin(i*2*PI/n)]).flat();
 const BEDS=[[-182,745,-184,712,-152,705,-154,742],[-219,708,-196,701,-197,697.5,-219,699],[-247,833,-233,836,-230,822,-236,808,-241,809]];
 const inP=(p,x,y)=>inside(p,x,y);
