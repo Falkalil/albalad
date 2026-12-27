@@ -10,4 +10,4 @@ function lattice(g,x,y,w,h,col,gap=7){g.fillStyle=col[1];g.fillRect(x,y,w,h);g.s
 
 const SIGN=['عطور وبخور','أقمشة','بهارات','ذهب ومجوهرات','مشالح','عسل وسمن','تمور','سبح وخواتم','أحذية شرقية','مكسرات','مفروشات','ساعات','خياط','ملابس','قهوة وهيل','بخاري'];
 const IMG={},PPL={};let CARS;
-const TCACHE={},TBL=matchMedia('(any-pointer:coarse)').matches&&Math.min(screen.width,screen.height)>=560&&Math.min(screen.width,screen.height)<1100,MOB=matchMedia('(pointer:coarse)').matches&&(Math.min(screen.width,screen.height)<560||TBL&&(navigator.deviceMemory||8)<=4);
+const TCACHE={},TBL=matchMedia('(any-pointer:coarse)').matches&&Math.min(screen.width,screen.height)>=560&&Math.min(screen.width,screen.height)<1100,MOB=matchMedia('(pointer:coarse)').matches&&(Math.min(screen.width,screen.height)<560||TBL);
