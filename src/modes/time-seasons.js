@@ -4,7 +4,7 @@ const phase=h=>h<4.8||h>=19?2:h<6.1||h>=17.3?1:0,clk=h=>{const H=h|0,m=((h-H)*60
 function setHour(h){DAY.h=h;const p=phase(h);if(p!==isNight||p===1&&DAWN!==h<12)light(p);else sunStep()}
 function dayStep(dt){dayT-=dt;if(PRAY>0){PRAY-=dt;if(PRAY<=0){acX=1e9;toast('انتهت الصلاة، وعاد الباعة')}}if(DAY.auto&&$('talk').hidden&&$('map').hidden){const a=DAY.h;DAY.h=(DAY.h+dt*.02)%24;for(const [n,h] of PRAYS)if(a<h&&DAY.h>=h){PRAY=55;acX=1e9;if(DAY.ram&&n==='المغرب'&&!INS){thud(1);shake=.35;setTimeout(()=>thud(.7),900);toast('مدفع الإفطار! تقبل الله صيامكم')}else toast('حان وقت صلاة '+n+'، والباعة يغلقون للصلاة')}
    const p=phase(DAY.h);if(p!==isNight&&!INS)fade(()=>light(p))}
-  if(dayT<0){dayT=.5;$('clk').textContent=clk(DAY.h)+(PRAY>0?' • وقت الصلاة':ERA?' • قبل مئة عام':DAY.eid?' • ليلة العيد':DAY.ram?' • رمضان':'')+' • '+num(MS.points)+' ريال';fanFill();amb()}}
+  if(dayT<0){dayT=.5;$('clk').textContent=clk(DAY.h)+(PRAY>0?' • وقت الصلاة':ERA?' • قبل مئة عام':DAY.eid?' • ليلة العيد':DAY.ram?' • رمضان':'')+' • '+num(MS.points)+' ريال';fanFill();ramLan();amb()}}
 const hideF=f=>f.eid&&!DAY.eid||hideE(f)||f.ram&&!DAY.ram||f.sit&&PRAY>0||PRAY>0&&f.shop!==undefined&&!f.room;
 /* فوانيس رمضان على حبال الأسواق، القريبة فقط */
 function buildFans(){const D=LMD.qazzaz.fanoos;FANM=D.g.map(G=>{const m=new T.InstancedMesh(lmGeo(D,G),lmMat(G.m),150);m.count=0;m.frustumCulled=false;scene.add(m);return m});for(const [a,b] of STR)for(const t of[.3,.7])FANS.push([a[0]+(b[0]-a[0])*t,a[2]+(b[2]-a[2])*t-.42,a[1]+(b[1]-a[1])*t])}

@@ -81,6 +81,7 @@ cars/sounds.js
 modes/missions.js
 map/routes.js
 modes/time-seasons.js
+modes/ramadan-lanterns.js
 modes/buying.js
 modes/quiz.js
 ui/photo.js
