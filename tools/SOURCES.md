@@ -11,7 +11,6 @@
 | `ring/` `jf/` | مخطط الأحياء المحيطة |
 | `gi/` `snd/` `npm/` | الإضاءة المخبوزة والأصوات والنسخ المبسطة للبعيد |
 | `b6/` | `mkpack.py` ضغط، `mkbun.py` حزم، `bundle.json` فهرس الحزم، `mkvox.py` عوائق الكاميرا |
-| `b6/legacy/` | سلسلة البناء القديمة `build.sh` و`lm_patch.py` و`p1`–`p11` و`rel.sh`. للرجوع فقط، وحلّ محلها `src/` |
 
 `lm/camel.py` الجمل، بلا Blender. `hum/ihram_head.py` ثم `npm/lod_ihram.mjs` رأس الحاج. كلاهما يبدأ من الحزم نفسها بعد `unpack.py`، ورأس الحاج يحتاج نسخة `p_ihram` الأصلية (قبل فرع camels-hajj).
 
