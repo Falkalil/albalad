@@ -2,7 +2,7 @@
 const CH=200,bins=new Map();
 class Buf{constructor(K,m){this.K=K;this.m=m;this.a=new K(384);this.length=0}push(...v){const n=this.length+v.length;if(n>this.a.length){const q=new this.K(Math.max(n,this.a.length*1.6|0));q.set(this.a);this.a=q}const m=this.m;for(let i=0;i<v.length;i++){const x=v[i]*m;this.a[this.length+i]=m===1?x:x>m?m:Math.round(x)}this.length=n;return n}cut(){return this.a.slice(0,this.length)}scale(i,k){this.a[i]*=k}}
 const mkBin=m=>({m,p:new Buf(Float32Array,1),n:new Buf(Int8Array,127),u:new Buf(Float32Array,1),c:new Buf(Uint8Array,255)}),freeUp=function(){if(!window.__keep)this.array=null};
-let SINK=null;function bin(m,x,y){if(SINK)return SINK;const C=m.endsWith('~')?(m==='shop~'?36:130):/^m[A-Z]$|^ao$|^shop$/.test(m)?420:/^pl$|^g2$/.test(m)?360:CH,k=m+'_'+EL+'_'+Math.floor(x/C)+'_'+Math.floor(y/C);let b=bins.get(k);if(!b){bins.set(k,b=mkBin(m));b.el=EL}return b}
+let SINK=null;function bin(m,x,y){if(SINK)return SINK;const C=m.endsWith('~')?(m==='shop~'?36:130):LITE?100:/^m[A-Z]$|^ao$|^shop$/.test(m)?420:/^pl$|^g2$/.test(m)?360:CH,k=m+'_'+EL+'_'+Math.floor(x/C)+'_'+Math.floor(y/C);let b=bins.get(k);if(!b){bins.set(k,b=mkBin(m));b.el=EL}return b}
 function quad(b,ax,ay,bx,by,z0,z1,nx,ny,u0,u1,v0,v1,c){const P=[ax,z0,-ay,bx,z0,-by,bx,z1,-by,ax,z0,-ay,bx,z1,-by,ax,z1,-ay],V=[u0,v0,u1,v0,u1,v1,u0,v0,u1,v1,u0,v1];b.p.push(...P);b.u.push(...V);for(let i=0;i<6;i++){b.n.push(nx,0,-ny);b.c.push(c.r,c.g,c.b)}}
 
 const mats={},night=[];

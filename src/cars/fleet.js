@@ -25,7 +25,7 @@ function carFlares(o,D,lit,br,tn){const c=Math.cos(o.a),s=Math.sin(o.a),dx=cam.p
   if(tn&&(performance.now()/380|0)%2){for(const u of[1,-1])if(u*f>-.25){const p=at(u*(D.L/2+.02),tn*(D.W-.10));flare(p[0],u>0?h:B_[1],p[1],.42+Math.min(.5,d*.01),1.5,.62,.06)}}}
 // انعكاس المدينة: مكعب يُصوَّر حول أقرب سيارة، وجهًا في كل إطار
 const CB={a:null,b:null,cc:null,i:-1,x:1e9,y:0,n:-1,hr:-9,t:0,skip:0};
-function cubeStep(){if(LV<1||ERA)CBU.k.value=0;if(LV<1||ERA||INS||POST.lost)return;const now=performance.now();let tx=car;if(!tx){let m=45;for(const o of TR.cars){const d=Math.hypot(o.x-P.x,o.y-P.y);if(d<m){m=d;tx=o}}for(const o of PARK)if(!o.gone){const d=Math.hypot(o.x-P.x,o.y-P.y);if(d<m-4){m=d;tx=o}}}
+function cubeStep(){if(LITE||LV<1||ERA)CBU.k.value=0;if(LITE||LV<1||ERA||INS||POST.lost)return;const now=performance.now();let tx=car;if(!tx){let m=45;for(const o of TR.cars){const d=Math.hypot(o.x-P.x,o.y-P.y);if(d<m){m=d;tx=o}}for(const o of PARK)if(!o.gone){const d=Math.hypot(o.x-P.x,o.y-P.y);if(d<m-4){m=d;tx=o}}}
  if(CB.i<0){if(!tx||!car&&V.sp>2.2&&CB.n===isNight)return;const mv=Math.hypot(tx.x-CB.x,tx.y-CB.y);if(!(CB.n!==isNight||Math.abs(DAY.h-CB.hr)>.6||mv>(car?(MOB?16:8):(MOB?26:16)))||now-CB.t<(MOB?700:260)&&CB.n===isNight)return;CB.i=0;CB.x=tx.x;CB.y=tx.y;CB.n=isNight;CB.hr=DAY.h;CB.t=now}
  if(MOB&&(CB.skip=(CB.skip+1)%4))return;
  if(!CB.a){const N=MOB?96:192,mk=()=>new T.WebGLCubeRenderTarget(N,{format:T.RGBAFormat,type:T.HalfFloatType,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter});CB.a=mk();CB.b=mk();CB.cc=new T.CubeCamera(.25,420,CB.a);scene.add(CB.cc)}

@@ -23,6 +23,10 @@ vec3 gSk=mix(giSky,dot(giSky,vec3(.21,.72,.07))*shE(gN),.85);irradiance=PI*((gSk
 #if defined( RE_IndirectSpecular )
 radiance=radiance*smoothstep(.0,.42,gE.x)*giH+giLamp*gE.z*.30;if(giLamp.r>.01){vec3 gR=normalize((vec4(reflect(-geometry.viewDir,geometry.normal),0.)*viewMatrix).xyz);float a4=max(material.specularRoughness*material.specularRoughness,.02),pw=min(2./(a4*a4)-1.,600.);for(int i=0;i<4;i++){vec3 gd=giL[i].xyz-gW;float g2=dot(gd,gd);if(g2<400.){float q=max(0.,dot(gR,gd/sqrt(g2+.001)));radiance+=giLamp*giL[i].w*min(pow(q,pw)*(pw+2.),40.)*.05/(g2*.35+2.5)*(1.-g2/400.);}}}
 #endif`}
+if(LITE){const C=T.ShaderChunk,R=(k,a,b)=>{if(!C[k].includes(a))throw new Error('lite '+k);C[k]=C[k].replace(a,b)};
+ R('lights_fragment_maps','radiance += getLightProbeIndirectRadiance( geometry.viewDir, geometry.normal, material.specularRoughness, maxMipLevel );','radiance+=giSky*.45;');
+ R('lights_fragment_maps','if(giLamp.r>.01){','if(false){');R('lights_fragment_begin','for(int i=0;i<12;i++){vec3 gd=giL[i]','for(int i=0;i<4;i++){vec3 gd=giL[i]');
+ R('shadowmap_pars_fragment','for(int i=0;i<5;i++){float t=sqrt((float(i)+.5)/5.)','return step(c.z,unpackRGBAToDepth(texture2D(m,c.xy)));for(int i=0;i<5;i++){float t=sqrt((float(i)+.5)/5.)')}
 function giInit(){const W=630,H=535*9,D=new Uint8Array(W*H*4),B=new Uint8Array(W*H*4),px=k=>{const [c,g]=cv(W,H);g.drawImage(IMG[k],0,0);return g.getImageData(0,0,W,H).data},a=px('gia'),b=px('gib'),c=px('gic');for(let i=0;i<W*H*4;i+=4){D[i]=a[i];D[i+1]=a[i+1];D[i+2]=a[i+2];D[i+3]=c[i];B[i]=b[i];B[i+1]=b[i+1];B[i+2]=b[i+2];B[i+3]=255}
  for(const [k,d] of[['giA',D],['giB',B]]){const t=new T.DataTexture3D(d,W,535,9);t.format=T.RGBAFormat;t.type=T.UnsignedByteType;t.minFilter=t.magFilter=T.LinearFilter;t.wrapS=t.wrapT=t.wrapR=T.ClampToEdgeWrapping;t.unpackAlignment=4;t.needsUpdate=true;GI[k].value=t}
  giHook()}
