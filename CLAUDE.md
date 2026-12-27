@@ -20,6 +20,7 @@ python3 tools/build.py              # src → index.html
 python3 tools/build.py --check      # هل index.html مطابق لـ src؟
 python3 tools/test/quick.py         # 4 مواقع وتقرير أخطاء، نحو 40 ثانية (--desk لمقاس الكمبيوتر)
 python3 tools/test/extra/walls.py $PWD 2 0 60 walk   # هل تدخل الكاميرا أو اللاعب في الجدران؟ (walk أو scoot أو eye)
+python3 tools/test/extra/flicker.py $PWD    # وميض الأرض واختفاء الشخصية
 python3 tools/test/extra/smoothness.py $PWD scoot 600   # زمن كل إطار وما يُرفع لكرت الشاشة أثناء التنقل
 bash tools/setup.sh blender         # مرة واحدة قبل سكربتات Blender
 python3 tools/pack.py lm_era        # بعد تغيير نموذج في tools/work/b6/t/

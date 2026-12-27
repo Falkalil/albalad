@@ -24,5 +24,5 @@ function scootStep(dt){const K=I.keys;let fx=I.mx,fy=I.my;if(K.KeyW||K.ArrowUp)f
   if(auto&&path.length&&V.sp<.3){stuck+=dt;if(stuck>1.6){stuck=0;goTo(dest,true)}}else stuck=0}
 function bell(){if(!ac)return;const t=ac.currentTime;for(const [f,d] of[[2100,0],[2650,.09]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.05,t+d);g.gain.exponentialRampToValueAtTime(.0004,t+d+.5);o.connect(g).connect(ac.destination);o.start(t+d);o.stop(t+d+.55)}}
 let whz=null;function whir(){if(!ac)return;if(!whz){const o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type='triangle';f.type='lowpass';f.frequency.value=900;g.gain.value=0;o.connect(f).connect(g).connect(ac.destination);o.start();whz={o,g}}const v=sc&&playing?sc.v:0;whz.g.gain.setTargetAtTime(v>.3?.010+v*.0012:0,ac.currentTime,.1);whz.o.frequency.setTargetAtTime(110+v*46,ac.currentTime,.08)}
-function drawScooter(){const on=!!sc&&third&&camD>.75||!!sc&&!third;scG.visible=on;whir();if(!on)return;scG.position.set(P.x,0,-P.y);scG.rotation.set(sc.ln*-1,sc.a,0,'YXZ');scS.rotation.y=sc.st*.9}
+function drawScooter(){const on=!!sc&&third&&CMS.v||!!sc&&!third;scG.visible=on;whir();if(!on)return;scG.position.set(P.x,0,-P.y);scG.rotation.set(sc.ln*-1,sc.a,0,'YXZ');scS.rotation.y=sc.st*.9}
 
