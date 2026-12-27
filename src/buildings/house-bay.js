@@ -1,0 +1,9 @@
+// باب أو نافذة غائرة: الجدار يُفرّغ والدرفة إلى الداخل
+function houseBay(cx,cy,ax,ay,ux,uy,nx,ny,b,bw,go,ks,door,T3){const m=bin('g0',cx,cy),c0=(b+.5)*bw,X=(s,o,z)=>[ax+ux*s+nx*o,z,-(ay+uy*s+ny*o)],uf=s=>go+s/bw/8,W=door?.86*ks:.60*ks,z0=door?0:1.28,z1=door?2.02:2.92,N=door?10:1,D=door?-.30:-.20,pt=(p,u,n,k)=>{m.p.push(...p);m.u.push(...u);m.n.push(...n);m.c.push(k*T3[0],k*T3[1],k*T3[2])},q=(A,B,C,E,ua,ub,uc,ue,n,k)=>{for(const [p,u] of[[A,ua],[B,ub],[C,uc],[A,ua],[C,uc],[E,ue]])pt(p,u,n,k)},F=[nx,0,-ny],sq=(a,e,y0,y1,o=0,k=1)=>q(X(a,o,y0),X(e,o,y0),X(e,o,y1),X(a,o,y1),[uf(a),y0/GH],[uf(e),y0/GH],[uf(e),y1/GH],[uf(a),y1/GH],F,k);
+  sq(b*bw,c0-W,0,GH);sq(c0+W,(b+1)*bw,0,GH);if(z0)sq(c0-W,c0+W,0,z0);const H=[];if(door)for(let i=0;i<=N;i++){const t=PI*(1-i/N);H.push([c0+Math.cos(t)*W,z1+Math.sin(t)*.86])}else H.push([c0-W,z1],[c0+W,z1]);
+  for(let i=0;i<H.length-1;i++){const [a,y]=H[i],[e,w]=H[i+1];q(X(a,0,y),X(e,0,w),X(e,0,GH),X(a,0,GH),[uf(a),y/GH],[uf(e),w/GH],[uf(e),1],[uf(a),1],F,1);const Q=[X(a,0,y),X(a,D,y),X(e,D,w),X(e,0,w)],U=[uf(c0-1.02*ks),.35],U2=[uf(c0-1.0*ks),.4],mx=(a+e)/2-c0;q(Q[0],Q[1],Q[2],Q[3],U,U2,U2,U,[-ux*mx,-1,uy*mx],.62);q(Q[3],Q[2],Q[1],Q[0],U,U2,U2,U,[-ux*mx,-1,uy*mx],.62)}
+  for(const s of[-1,1]){const x=c0+s*W,U=[uf(c0-1.02*ks),z0/GH],V=[uf(c0-.98*ks),z0/GH],U1=[uf(c0-1.02*ks),z1/GH],V1=[uf(c0-.98*ks),z1/GH];q(X(x,0,z0),X(x,D,z0),X(x,D,z1),X(x,0,z1),U,V,V1,U1,[-s*ux,0,s*uy],.74);q(X(x,0,z1),X(x,D,z1),X(x,D,z0),X(x,0,z0),U1,V1,V,U,[-s*ux,0,s*uy],.74)}
+  if(z0)q(X(c0-W,0,z0),X(c0+W,0,z0),X(c0+W,D,z0),X(c0-W,D,z0),[uf(c0-1.0*ks),.3],[uf(c0-.95*ks),.3],[uf(c0-.95*ks),.32],[uf(c0-1.0*ks),.32],[0,1,0],1);
+  sq(c0-W,c0+W,z0,door?2.9:z1,D,.8)}
+
+const AC4=new Set([2, 6, 9, 12, 15]),ACO={0:new Set([4,5]),2:new Set([4,5]),1:new Set([1]),3:new Set([1,2,3,4,5])};

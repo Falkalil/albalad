@@ -1,0 +1,13 @@
+/* نفق الأنوار: أقواس مدببة وشبكة لمبات فوق الممر */
+function buildTunnel(){const [A,E]=TUN,dx=E[0]-A[0],dy=E[1]-A[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,W=2.7,H1=1.5,H=4.7,S=[],N=13;
+  // المقطع: جانبان ثم قوس مدبب
+  const pr=[];for(let i=0;i<=40;i++){const t=i/40*2-1,k=Math.abs(t);let x,z;if(k>.72){x=W;z=H1*(1-k)/.28}else{const q=k/.72;x=W*Math.pow(Math.sin(q*PI/2),.92);z=H1+(H-H1)*(1-Math.pow(q,1.55))}pr.push([Math.sign(t)*x,z])}
+  const at=t=>{const f=clamp(t,0,1)*40,i=Math.min(39,f|0),k=f-i;return [pr[i][0]+(pr[i+1][0]-pr[i][0])*k,pr[i][1]+(pr[i+1][1]-pr[i][1])*k]},W3=(s,t)=>{const [x,z]=at(t);return [A[0]+ux*s-uy*x,z,A[1]+uy*s+ux*x]};
+  const R_=Math.round(L/.36),B=[],LN_=[],pt=(i,j)=>W3(i*L/R_,(j+(i%2)*.5)/(N*2));for(let i=0;i<=R_;i++)for(let j=0;j<=N*2-(i%2);j++){const p=pt(i,j);B.push(p);if(i<R_)for(const d of(i%2?[0,1]:[-1,0])){const J=j+d;if(J<0||J>N*2-((i+1)%2))continue;const q=pt(i+1,J);LN_.push(p[0],p[1],-p[2],q[0],q[1],-q[2])}}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(LN_,3));const lm=new T.LineSegments(g,new T.LineBasicMaterial({color:0x6d6658,transparent:true,opacity:.6}));scene.add(lm);far.push({m:lm,x:(A[0]+E[0])/2,y:(A[1]+E[1])/2,r:130,R:30});
+  const m=new T.MeshStandardMaterial({color:0xfff0cc,roughness:.4});m.userData.k=3.4;night.push(m);instanced(new T.OctahedronGeometry(.032),m,B,()=>0,90,false,24);
+  const rb=[];for(let k=0;k<=Math.round(L/2.6);k++)rb.push(k*L/Math.round(L/2.6));const q=[];for(const s of rb){for(let i=0;i<40;i++){const a=W3(s,i/40),b=W3(s,(i+1)/40);q.push([a,b,.035])}}for(const t of[.14,.36,.5,.64,.86])q.push([W3(0,t),W3(L,t),.022]);
+  const cg=new T.CylinderGeometry(1,1,1,6),v=new T.Vector3(),up=new T.Vector3(0,1,0),im=new T.InstancedMesh(cg,new T.MeshStandardMaterial({color:0x2a2620,roughness:.6,metalness:.4}),q.length),o=new T.Object3D();q.forEach(([a,b,r],i)=>{v.set(b[0]-a[0],b[1]-a[1],-(b[2]-a[2]));const l=v.length();o.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,-(a[2]+b[2])/2);o.quaternion.setFromUnitVectors(up,v.normalize());o.scale.set(r,l+.02,r);o.updateMatrix();im.setMatrixAt(i,o.matrix)});im.frustumCulled=false;im.castShadow=true;scene.add(im);far.push({m:im,x:(A[0]+E[0])/2,y:(A[1]+E[1])/2,r:200,R:30});
+  const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(B.flatMap(p=>[p[0],p[1],-p[2]]),3));const c=bulbs.children[0].material.clone();c.size=.30;const P2=new T.Points(G,c);P2.frustumCulled=false;bulbs.add(P2);
+  LOW=true;for(const sd of[-1,1])rectSolid((A[0]+E[0])/2-uy*W*sd,(A[1]+E[1])/2+ux*W*sd,L,.25,Math.atan2(uy,ux));LOW=false;
+  for(let s=1.5;s<L;s+=3)for(const x of[-1.7,0,1.7])LX.push([A[0]+ux*s-uy*x,A[1]+uy*s+ux*x,x?2.6:3.8,2.6])}

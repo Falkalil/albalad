@@ -1,0 +1,6 @@
+/* مهمات بقصة */
+const STORY={guide:['الزائر سعيد يقول: بيت جميل! وما الشجرة التي أمامه؟','أعجبه السوق. يسألك: أين ينتهي هذا السوق؟','وصلتما إلى الباب. يسأل: لماذا سُمي باب مكة؟','يبتسم سعيد: هذه أجمل جولة في حياتي.']};
+function storyMis(){const Lm=n=>WORLD.lm.find(l=>l.n===n),P1=n=>{const l=Lm(n);return {id:n,x:l.s[0],y:l.s[1]}};
+  MI.push({id:'guide',title:'مرشد سياحي',about:'رافق الزائر سعيد بين المعالم وأجب عن أسئلته',win:'شكرك الزائر سعيد على الجولة.',reward:90,story:['بيت نصيف','سوق العلوي','باب مكة'],steps:[{do:'visit',r:9,text:'خذ الزائر سعيد إلى بيت نصيف',points:[P1('بيت نصيف')]},{do:'visit',r:9,text:'خذه إلى سوق العلوي',points:[P1('سوق العلوي')]},{do:'visit',r:14,text:'خذه إلى باب مكة',points:[P1('باب مكة')]},{do:'visit',r:9,text:'اختم الجولة في برحة قزاز',points:[P1('برحة قزاز')]}]},
+   {id:'lens',title:'صائد الرواشين',about:'صوّر أربعة بيوت قديمة بزر «صوّر»',win:'صورك صارت معرضًا صغيرًا عن رواشين البلد.',reward:80,steps:[{do:'visit',r:.001,text:'صوّر رواشين البيوت القديمة',points:['بيت نصيف','بيت المتبولي','بيت باعشن','بيت الشربتلي'].map(n=>{const l=Lm(n);return {id:n,x:l.s[0],y:l.s[1],bx:l.x,by:l.y}})}]})}
+function storyStep(i){const N=MS.now,s=N&&N.m.story;if(!s||!i||!s[i-1])return;const n=s[i-1];setTimeout(()=>{if(MS.now===N)ask('الزائر سعيد',STORY.guide[i-1],[['سؤال عن '+n,()=>quiz(n)],['نكمل الجولة',()=>endTalk()]])},350)}

@@ -1,0 +1,4 @@
+/* الصوت */
+let ac,bgG;function audio(){if(ac)return;try{ac=new (window.AudioContext||webkitAudioContext)();const n=ac.sampleRate*4,b=ac.createBuffer(1,n,ac.sampleRate),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=l*.985+(Math.random()*2-1)*.015;d[i]=l*(.8+.2*Math.sin(i/n*PI*2))}const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;g.gain.value=.5;s.connect(g).connect(ac.destination);s.start();bgG=g}catch(e){ac=null}}
+function foot(){if(!ac)return;if(SND){if(DAY.snd)SND.step(sc?0:V.sp>2.8?.5:.30);return}const b=ac.createBuffer(1,2200,ac.sampleRate),d=b.getChannelData(0);for(let k=0;k<2200;k++)d[k]=(Math.random()*2-1)*Math.exp(-k/340);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='lowpass';f.frequency.value=520+Math.random()*260;g.gain.value=.22;s.connect(f).connect(g).connect(ac.destination);s.start()}
+

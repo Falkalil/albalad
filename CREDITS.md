@@ -7,6 +7,9 @@
 | خامات الجدران والأرضيات والخشب | Poly Haven — https://polyhaven.com | CC0 |
 | السماء والإضاءة المحيطة HDR: kloofendal_48d_partly_cloudy_puresky (نهار)، belfast_sunset_puresky (غروب)، kloppenheim_02_puresky (ليل) | Poly Haven — https://polyhaven.com/hdris | CC0 |
 | الناس وحركتهم | Microsoft Rocketbox — https://github.com/microsoft/Microsoft-Rocketbox | MIT |
+| تفاصيل وجوه بعض الرجال: مسح رأس Lee Perry-Smith، أمثلة three.js | https://threejs.org — Infinite-Realities / Lee Perry-Smith | CC BY 3.0 |
+| أجسام وملابس أساسية لبعض الشخصيات | MakeHuman — http://www.makehumancommunity.org | CC0 |
+| حركة المشي والجري والوقوف | CMU Graphics Lab Motion Capture — http://mocap.cs.cmu.edu | استخدام حر |
 | أصوات الكلام (dii وmiro) | OpenVoiceOS | CC BY-NC-SA 4.0 (غير تجاري) |
 | فك الضغط fflate | https://github.com/101arrowz/fflate | MIT |
 | تبسيط مجسمات البعيدين (أثناء البناء) | meshoptimizer — https://github.com/zeux/meshoptimizer | MIT |

@@ -1,0 +1,8 @@
+/* أبواب المدينة */
+/* بوابتا باب مكة وباب شريف، ومتحف الاتحاد */
+let MUS=null;
+function stoneGate(l){const a=l.a*PI/180,k=l.n==='باب شريف'?.7:1.1;if(k<1){l.x-=1.2;l.y+=.3}const co=Math.cos(a),si=Math.sin(a),W=(u,v)=>[l.x+(u*co-v*si)*k,l.y+(u*si+v*co)*k],C=6.825,D=LMD.gate;for(const G of LU(D))instanced(G.geo||(G.geo=lmGeo(D,G)),lmMat(G.m),[[l.x,0,l.y,a,k]],(o,it)=>{o.rotation.y=it[3];o.scale.setScalar(it[4]);return 0},420,G.m!=='emis');
+  for(const s of[-1,1]){const c=W(s*C,0);addSolid(circ(c[0],c[1],3.62*k,18));rectSolid(...W(s*2.95,1),1.95*k,5.2*k,a);LOW=true;rectSolid(...W(s*2.55,-3.3),1.1*k,1.9*k,a);LOW=false}
+  for(const [u,v] of[[-6.8,-4.2],[6.8,-4.2],[-6.8,4.2],[6.8,4.2],[0,-.2],[0,2.4],[-10.8,0],[10.8,0],[-2.7,-2.4],[2.7,-2.4]])LX.push([...W(u,v),.7,2.6])}
+function museBay(cx,cy,ax,ay,ux,uy,nx,ny,b,bw,bays,go,q){if(CURB!==83||Math.hypot(ax+7.5,ay-218)>1.5||b!==(bays>>1))return false;const c0=(b+.5)*bw;MUS={x:ax+ux*c0,y:ay+uy*c0,ry:Math.atan2(nx,-ny),nx,ny};const m=bin('g0',cx,cy),F=[nx,0,-ny],s=(a,e,y0,y1)=>{const P=[[a,y0],[e,y0],[e,y1],[a,y1]];for(const i of[0,1,2,0,2,3]){const [u,z]=P[i];m.p.push(ax+ux*u,z,-(ay+uy*u));m.u.push(go+u/bw/8,z/GH);m.n.push(...F);m.c.push(.8,.8,.8)}};s(b*bw,c0-1.45,0,GH);s(c0+1.45,(b+1)*bw,0,GH);s(c0-1.45,c0+1.45,2.95,GH);return true}
+function lmIn(k){const m=lmMat(k).clone(),f=lmMat(k).onBeforeCompile;m.onBeforeCompile=sh=>{f(sh);sh.uniforms.shl=SHL;sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 shl;').replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*shl*1.5*(.55+.45*max(0.,1.-abs(vUv.y*0.)));')};m.customProgramCacheKey=()=>'in'+k;return m}

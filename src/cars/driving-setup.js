@@ -1,0 +1,8 @@
+/* ---------- القيادة والمرور والمهمات ---------- */
+const KIT=window.OW;KIT.CARS.classic={top:19,accel:4.4,brake:9,reverse:5,turn:1.6,grip:.15,slide:.045,L:4.75,W:1.78};KIT.CARS.van={top:18,accel:4.2,brake:9,reverse:5,turn:1.45,grip:.18,slide:.05,L:4.95,W:1.85};KIT.CARS.hatch={top:20,accel:5.2,brake:11,reverse:5,turn:1.85,grip:.17,slide:.04,L:4.0,W:1.75};KIT.CARS.pickup={top:19,accel:4.6,brake:10,reverse:5,turn:1.5,grip:.17,slide:.05,L:5.2,W:1.95};const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),free_=[],near_=[],mov=[];let car=null,TR=null,RD=null,lookT=0,brakeHold=0,hitF=0,sayHorn=0;
+const PAINT=['#f2f2ef','#f2f2ef','#e4e3de','#8f9498','#25282c','#5d2320','#b9b2a2','#3d4a58'].map(c=>new T.Color(c).convertSRGBToLinear());
+function dropSolid(o){if(!o)return;const i=solids.indexOf(o);if(i>=0)solids.splice(i,1);for(let a=Math.floor((o.x0-1)/CS);a<=Math.floor((o.x1+1)/CS);a++)for(let b=Math.floor((o.y0-1)/CS);b<=Math.floor((o.y1+1)/CS);b++){const l=hash.get(a*4096+b),k=l?l.indexOf(o):-1;if(k>=0)l.splice(k,1)}}
+function parkSolid(c){LOW=true;rectSolid(c.x,c.y,4.95,1.95,c.a);LOW=false;c.solid=solids[solids.length-1]}
+const inCar=(c,x,y,e=0)=>{const dx=x-c.x,dy=y-c.y;if(dx*dx+dy*dy>12)return false;const k=Math.cos(c.a),s=Math.sin(c.a);return Math.abs(dx*k+dy*s)<2.45+e&&Math.abs(dy*k-dx*s)<.95+e};
+const roadHit=(x,y)=>{if(blocked(x,y))return true;if(!inZone(x,y)){zoneHit=true;return true}for(const c of TR.cars)if(inCar(c,x,y))return true;return saleh.on&&Math.hypot(x-saleh.x,y-saleh.y)<.4};
+const sightQ=(x,y)=>{const dx=x-P.x,dy=y-P.y,d=Math.hypot(dx,dy);if(-Math.sin(P.yaw)*dx+Math.cos(P.yaw)*dy<-6||d>200)return false;for(let s=6;s<d;s+=4)if(camHit(P.x+dx*s/d,P.y+dy*s/d))return false;return true};

@@ -1,0 +1,1 @@
+cd /home/claude/work/lm; L=""; for k in $1; do python3 carv.py $k $2 2>&1 | grep "tris\|Err\|line"; montage /tmp/cv0.png /tmp/cv1.png -tile 2x -geometry 760x+3+3 /tmp/cv_$k.png; L="$L /tmp/cv_$k.png"; done; convert $L -append /tmp/cv.jpg

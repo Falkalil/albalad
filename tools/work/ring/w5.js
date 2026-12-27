@@ -1,0 +1,1 @@
+const fs=require('fs');global.window=global;eval(fs.readFileSync('../b5/world.js','utf8').replace(/^(const|let) /,'var ')+';global.WORLD=typeof WORLD!=="undefined"?WORLD:window.WORLD');fs.writeFileSync('w5.json',JSON.stringify(WORLD));

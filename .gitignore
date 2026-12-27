@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+node_modules/
+tools/out/
+tools/work/b6/d/
+tools/work/b6/g/
+tools/work/b6/k/
+tools/work/b6/t/
+tools/work/**/*.npz
+# صور شخصية أو خاصة: لا تُرفع أبدًا
+private/
+uploads/
+**/p_hero*
+*.heic
+tools/work/b5
