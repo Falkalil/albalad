@@ -304,7 +304,7 @@ vec3 gSk=mix(giSky,dot(giSky,vec3(.21,.72,.07))*shE(gN),.85);irradiance=PI*((gSk
 radiance=radiance*smoothstep(.0,.42,gE.x)*giH+giLamp*gE.z*.30;if(giLamp.r>.01){vec3 gR=normalize((vec4(reflect(-geometry.viewDir,geometry.normal),0.)*viewMatrix).xyz);float a4=max(material.specularRoughness*material.specularRoughness,.02),pw=min(2./(a4*a4)-1.,600.);for(int i=0;i<4;i++){vec3 gd=giL[i].xyz-gW;float g2=dot(gd,gd);if(g2<400.){float q=max(0.,dot(gR,gd/sqrt(g2+.001)));radiance+=giLamp*giL[i].w*min(pow(q,pw)*(pw+2.),40.)*.05/(g2*.35+2.5)*(1.-g2/400.);}}}
 #endif`}
 // لا مادة حقيقية أغمق من 2%: العباءات والأعمدة السوداء تظهر ثنياتها وحوافها بدل كتلة سوداء
-{const C=T.ShaderChunk,k='material.diffuseColor = diffuseColor.rgb * ( 1.0 - metalnessFactor );';if(!C.lights_physical_fragment.includes(k))throw new Error('albedo');C.lights_physical_fragment=C.lights_physical_fragment.replace(k,'material.diffuseColor=max(diffuseColor.rgb,vec3(.030,.0285,.0275)*(1.+2.*metalnessFactor))*(1.-metalnessFactor*.8);')}
+{const C=T.ShaderChunk,k='material.diffuseColor = diffuseColor.rgb * ( 1.0 - metalnessFactor );';if(!C.lights_physical_fragment.includes(k))throw new Error('albedo');C.lights_physical_fragment=C.lights_physical_fragment.replace(k,'material.diffuseColor=(diffuseColor.rgb+vec3(1.,.96,.92)*max(0.,.028*(1.+2.*metalnessFactor)-max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b))))*(1.-metalnessFactor*.8);')}
 if(LITE){const C=T.ShaderChunk,R=(k,a,b)=>{if(!C[k].includes(a))throw new Error('lite '+k);C[k]=C[k].replace(a,b)};
  R('lights_fragment_maps','radiance += getLightProbeIndirectRadiance( geometry.viewDir, geometry.normal, material.specularRoughness, maxMipLevel );','radiance+=giSky*.45;');
  R('lights_fragment_maps','if(giLamp.r>.01){','if(false){');R('lights_fragment_begin','for(int i=0;i<12;i++){vec3 gd=giL[i]','for(int i=0;i<4;i++){vec3 gd=giL[i]');
@@ -1807,7 +1807,7 @@ function buildLabels(){
 let isNight=0;const pts=[];
 function envMap(){const pm=new T.PMREMGenerator(renderer),sc=new T.Scene(),m=sky.clone();sc.add(m);skyM.uniforms.lin.value=1;const tmp=renderer.toneMapping;renderer.toneMapping=T.NoToneMapping;const e=pm.fromScene(sc,0,1,1000).texture;renderer.toneMapping=tmp;skyM.uniforms.lin.value=0;pm.dispose();return e}
 // n: 0 نهار، 1 مغرب، 2 ليل
-const SKYC=[{a:0x3c7cc9,b:0xbdd2e4,hz:0xffffff,fog:0xc4d3e0,n:0,dk:0,f:[420,2300],af:[.00034,.022,.05],sky:[.60,.76,1.02],sk:1.08,sun:0xffe2c0,si:3.7,lamp:0,ex:.66,bs:.06,th:3.2,em:0,h:1,li:[.010,.008,.012],ga:[1.012,1.0,.985],kn:1.02,sp:.25},
+const SKYC=[{a:0x3c7cc9,b:0xbdd2e4,hz:0xffffff,fog:0xc4d3e0,n:0,dk:0,f:[420,2300],af:[.00034,.022,.05],sky:[.60,.76,1.02],sk:1.08,sun:0xffe2c0,si:3.7,lamp:0,ex:.66,bs:.06,th:3.2,em:0,h:1,li:[.010,.008,.012],ga:[1.012,1.0,.985],kn:.94,sp:.25},
  {a:0x27406f,b:0x8a87a6,hz:0xf4a864,fog:0x8a6a55,n:0,dk:1,f:[320,2100],af:[.00105,.028,1.],sky:[.50,.52,.60],sk:.78,sun:0xff9a5c,si:3.,lamp:1.5,ex:.98,bs:.12,th:1.7,em:1.7,h:.55,li:[.016,.010,.012],ga:[1.01,1.,.985],kn:.90,sp:1.},
  {a:0x060b1f,b:0x161f42,hz:0x2c2a4c,fog:0x171b2b,n:1,dk:0,f:[200,1700],af:[.00065,.030,.0],sky:[.18,.22,.35],sk:.40,sun:0x9db4ee,si:.16,lamp:1.9,ex:1.15,bs:.17,th:1.35,em:2.0,h:.35,li:[.008,.008,.014],ga:[1.,1.,1.],kn:.85,sp:.35}],ENV=[];
 const SKT=[],SKV=[[.5957,2.53,.74],[.6069,1.24,.6],[.5996,.095,.3]],SKU={tx:skyM.uniforms.tx,of_:skyM.uniforms.of_,kr:{value:1}};

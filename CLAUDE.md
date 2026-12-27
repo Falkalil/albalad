@@ -23,12 +23,16 @@ python3 tools/test/quick.py         # 4 مواقع وتقرير أخطاء، ن�
 python3 tools/test/extra/walls.py $PWD 2 0 60 walk   # هل تدخل الكاميرا أو اللاعب في الجدران؟ (walk أو scoot أو eye)
 python3 tools/test/extra/flicker.py $PWD    # وميض الأرض واختفاء الشخصية
 python3 tools/test/extra/smoothness.py $PWD scoot 600   # زمن كل إطار وما يُرفع لكرت الشاشة أثناء التنقل
+python3 tools/test/extra/shots.py out "nasif;بيت نصيف;0;0;9"   # صور مستقرة للمقارنة: الاسم;المعلم;دوران;ميل;ساعة|...  (GAME=مجلد نسخة أخرى)
+python3 tools/work/ph2/height.py && python3 tools/pack.py   # خرائط ارتفاع الحجر والبلاط، بعد تغيير خامة ميل
 bash tools/setup.sh blender         # مرة واحدة قبل سكربتات Blender
 python3 tools/pack.py lm_era        # بعد تغيير نموذج في tools/work/b6/t/
 python3 tools/work/b6/mkvox.py && python3 tools/build.py   # عوائق الكاميرا، بعد تحريك مظلات أو لوحات أو مبانٍ
 bash tools/rel.sh "ما تغيّر"         # بناء واختبار ورفع الفرع الحالي
 bash tools/rel.sh --main            # النشر، بعد موافقة فهد فقط
 ```
+بروز الحجر وأشعة الشمس في الهواء يعملان في الوضوح العالي فقط (`POMU` في `buildings/materials.js` و`pomSet` في `core/frame-loop.js`)، وينطفئان وحدهما عند البطء.
+
 الإحداثيات بالمتر: x شرقًا وy شمالًا، وفي three.js النقطة (x, ارتفاع, ‎-y) والاتجاه `rotation.y = a`.
 
 ## قواعد فهد الثابتة

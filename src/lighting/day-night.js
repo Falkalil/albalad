@@ -2,7 +2,7 @@
 let isNight=0;const pts=[];
 function envMap(){const pm=new T.PMREMGenerator(renderer),sc=new T.Scene(),m=sky.clone();sc.add(m);skyM.uniforms.lin.value=1;const tmp=renderer.toneMapping;renderer.toneMapping=T.NoToneMapping;const e=pm.fromScene(sc,0,1,1000).texture;renderer.toneMapping=tmp;skyM.uniforms.lin.value=0;pm.dispose();return e}
 // n: 0 نهار، 1 مغرب، 2 ليل
-const SKYC=[{a:0x3c7cc9,b:0xbdd2e4,hz:0xffffff,fog:0xc4d3e0,n:0,dk:0,f:[420,2300],af:[.00034,.022,.05],sky:[.60,.76,1.02],sk:1.08,sun:0xffe2c0,si:3.7,lamp:0,ex:.66,bs:.06,th:3.2,em:0,h:1,li:[.010,.008,.012],ga:[1.012,1.0,.985],kn:1.02,sp:.25},
+const SKYC=[{a:0x3c7cc9,b:0xbdd2e4,hz:0xffffff,fog:0xc4d3e0,n:0,dk:0,f:[420,2300],af:[.00034,.022,.05],sky:[.60,.76,1.02],sk:1.08,sun:0xffe2c0,si:3.7,lamp:0,ex:.66,bs:.06,th:3.2,em:0,h:1,li:[.010,.008,.012],ga:[1.012,1.0,.985],kn:.94,sp:.25},
  {a:0x27406f,b:0x8a87a6,hz:0xf4a864,fog:0x8a6a55,n:0,dk:1,f:[320,2100],af:[.00105,.028,1.],sky:[.50,.52,.60],sk:.78,sun:0xff9a5c,si:3.,lamp:1.5,ex:.98,bs:.12,th:1.7,em:1.7,h:.55,li:[.016,.010,.012],ga:[1.01,1.,.985],kn:.90,sp:1.},
  {a:0x060b1f,b:0x161f42,hz:0x2c2a4c,fog:0x171b2b,n:1,dk:0,f:[200,1700],af:[.00065,.030,.0],sky:[.18,.22,.35],sk:.40,sun:0x9db4ee,si:.16,lamp:1.9,ex:1.15,bs:.17,th:1.35,em:2.0,h:.35,li:[.008,.008,.014],ga:[1.,1.,1.],kn:.85,sp:.35}],ENV=[];
 const SKT=[],SKV=[[.5957,2.53,.74],[.6069,1.24,.6],[.5996,.095,.3]],SKU={tx:skyM.uniforms.tx,of_:skyM.uniforms.of_,kr:{value:1}};
