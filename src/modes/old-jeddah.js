@@ -47,7 +47,7 @@ async function buildEra(){const D=LMD.era,st=async()=>{await nap(0)};ERL=2;EL=2;
  for(let i=0;i<130;i++){const x=-480+r()*1000,y=-470+r()*920;if(!inW(x,y)||blocked(x,y)||blocked(x+1,y)||blocked(x-1,y)||roadD(x,y)<1.6||wallD(x,y)<4)continue;FT.add(r()<.62?'date':'neem',x,y,r()*6.3,.8+r()*.4);LOW=true;addSolid(circ(x,y,.3,6));LOW=false}
  // سنابيك عند الرصيف
  for(const [k,x,y,a] of[['dhow',-520,-54,.1],['dhow',-534,-79,3.2],['dhow',-612,-206,.05],['dhow',-598,-239,3.1],['dhow',-690,-150,1.2],['dhow',-720,-300,.4],['dhow',-660,-20,2.4],['dhow',-760,40,.9],['dhow',-820,-180,.2],['dhow',-640,170,1.9],['dhow',-900,-60,1.1]]){const Gp=new T.Group(),Q=LMD.cafe;for(const g of LU(Q[k])){const m=new T.Mesh(g.geo||(g.geo=lmGeo(Q[k],g)),lmMat(g.m));m.castShadow=false;m.receiveShadow=true;Gp.add(m)}Gp.position.set(x,k==='dhow'?.25:.12,-y);Gp.rotation.y=a;Gp.rotation.order='YXZ';scene.add(Gp);BT.push({k,x,y,a,p:r()*6,g:Gp})}
- flush();EL=2;FT.pk();FM.pk();
+ flush();EL=2;FT.pk();farDetail();FM.pk();
  // لوحات أسماء الأماكن القديمة
  for(const l of ERLM()){const m=new T.Sprite(new T.SpriteMaterial({map:plate(l.n),transparent:true,depthTest:true,depthWrite:false,fog:false}));m.position.set(l.x,l.h||9,-l.y);m.renderOrder=30;m.visible=false;scene.add(m);tags.push({m,l})}
  {const q=RSM(22,4.88);led('البنط',q[0],q[1],7.45,5,87*PI/180,{c:'#3a2415',gl:0,d:.16})}

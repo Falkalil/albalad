@@ -4,7 +4,7 @@ function setLv(n,keep){LV=n;const L=LVS[n];POST.q=L.q;FK=L.fk;const p=Math.min(D
 let pr=Math.min(DPR_,LVS[LV].pr);function size(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(pr);renderer.setSize(w,h,false);if(POST.size)POST.size(Math.round(w*pr),Math.round(h*pr));cam.aspect=w/h;cam.fov=w<h?78:66;cam.updateProjectionMatrix();if(DRN)DRN.n=0;if(!$('map').hidden)drawMap()}addEventListener('resize',size);
 let last=0,hud=0,ft=16,ftN=0,sx=1e9,sy=1e9;
 let FK=1,NOSH=false;function cullV(){igStep();const x=cam.position.x,y=-cam.position.z,a=-Math.sin(P.yaw),b=Math.cos(P.yaw),{up,h}=wedge(.08),ch=Math.cos(h),sh=Math.sin(h);for(const f of far)if(!f.st){if(!f.on){f.m.visible=false;continue}const dx=f.x-x,dy=f.y-y,r=(f.R||50),w=dx*a+dy*b;f.m.visible=up||w>-r&&Math.abs(dx*b-dy*a)*ch-w*sh<r+4}}
-function cull(all){if(all){igX=1e9;igJ=null}lodStep();for(const f of far)f.m.visible=f.on=Math.hypot(f.x-cam.position.x,f.y+cam.position.z)<f.r*FK}
+function cull(all){FARU.m.value=58*(FK<1?.75:1)-2;FARU.r.value=146*FK-5;if(all){igX=1e9;igJ=null}lodStep();for(const f of far)f.m.visible=f.on=Math.hypot(f.x-cam.position.x,f.y+cam.position.z)<f.r*FK&&(!f.e||f.e===ERL)}
 function frame(ms){requestAnimationFrame(frame);if(CINE){last=ms;return}if(SNAP&&playing){tick(.0001,ms/1000);cine();return}const raw=ms-last;last=ms;if(document.hidden)return;dtS+=(clamp(raw,0,50)-dtS)*(Math.abs(raw-dtS)<9?.22:1);const dt=clamp(dtS/1000,0,.05),t=ms/1000;tick(dt,t);
   // تقييم مستمر: ينزل مستوى عند البطء، ويرتفع عند الراحة
   if(playing&&raw<200&&window.__late){ft=ft*.95+raw*.05;ftN++;if(ftN>70&&ft>(LV>1?24:29)&&LV>0){ftN=-40;lvMax=LV-1;ft=20;setLv(LV-1,true)}else if(ftN>420&&ft<18.6&&LV<lvMax){ftN=0;setLv(LV+1,true)}}}

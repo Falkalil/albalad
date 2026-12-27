@@ -365,11 +365,11 @@ const mats={},night=[];
 const HMI={A:0,B:1,C:2,P:3,Q:4,K:5,S:6,G:7,H:8,J:9};function relf(m,k){const L=k[1],b={A:.28,B:.28,C:.28,G:.28}[L]||MOD0[L]||.42,[c,g]=cv(512,256);g.drawImage(IMG.mh,0,HMI[L]*256,512,256,0,0,512,256);const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;const sy=/[GHJ]/.test(L)?1/4.2:1/7.2,old=m.onBeforeCompile,K=m.customProgramCacheKey();
   m.onBeforeCompile=(sh,r)=>{old(sh,r);sh.uniforms.hT={value:t};sh.uniforms.hB={value:b};sh.uniforms.hS={value:new T.Vector2(1/16,sy)};let f=sh.fragmentShader;for(const x of['map_fragment','emissivemap_fragment','aomap_fragment'])if(!f.includes('#include <'+x+'>'))throw new Error('relief '+x);
    f=f.replace('#include <common>',`#include <common>
-uniform sampler2D hT;uniform float hB;uniform vec2 hS;float hsh=1.;vec2 uvP;float hz_(vec2 u){return texture2D(hT,u,-1.).r*1.67-.42;}`).replace('#include <map_fragment>',`uvP=vUv;vec2 gx_=dFdx(vUv),gy_=dFdy(vUv);{float ds=length(vViewPosition),kf=smoothstep(46.,60.,ds)*(1.-smoothstep(330.,430.,ds));if(kf>.01){vec3 N=normalize(vNormal),U=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),G=cross(U,N),V=normalize(vViewPosition);vec2 sl=vec2(dot(V,G),dot(V,U))/max(dot(V,N),.16);sl*=min(1.,2.4/max(length(sl),.01));sl*=hS;
-float z=1.25,dz=(1.25+.42)/14.,pz=z,ph=0.;vec2 u=vUv+sl*(z+hB);for(int i=0;i<14;i++){float h=hz_(u);if(h>=z)break;ph=z-h;pz=z;z-=dz;u=vUv+sl*(z+hB);}
+uniform sampler2D hT;uniform float hB;uniform vec2 hS;float hsh=1.;vec2 uvP;float hz_(vec2 u){return min(texture2D(hT,u,-1.).r*1.67-.42,.06);}`).replace('#include <map_fragment>',`uvP=vUv;vec2 gx_=dFdx(vUv),gy_=dFdy(vUv);{float ds=length(vViewPosition),kf=smoothstep(46.,60.,ds)*(1.-smoothstep(330.,430.,ds));if(kf>.01){vec3 N=normalize(vNormal),U=normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz),G=cross(U,N),V=normalize(vViewPosition);vec2 sl=vec2(dot(V,G),dot(V,U))/max(dot(V,N),.16);sl*=min(1.,.9/max(length(sl),.01));sl*=hS;
+float z=.07,dz=(.07+.42)/10.,pz=z,ph=0.;vec2 u=vUv+sl*(z+hB);for(int i=0;i<10;i++){float h=hz_(u);if(h>=z)break;ph=z-h;pz=z;z-=dz;u=vUv+sl*(z+hB);}
 {float h=hz_(u),a=max(h-z,0.);z=mix(z,pz,clamp(a/(a+ph+1e-4),0.,1.));u=vUv+sl*(z+hB);}uvP=mix(vUv,u,kf);
 #if NUM_DIR_LIGHTS > 0
-vec3 S=directionalLights[0].direction;float sz=dot(N,S);if(sz>.03){vec2 q=vec2(dot(S,G),dot(S,U))/max(sz,.14)*hS;float o=0.,st=(1.25-z)/9.;for(int i=1;i<=9;i++){float w=st*(float(i)-.35);o=max(o,(hz_(u+q*w)-(z+w))*7.);}hsh=1.-kf*smoothstep(.12,.75,o);}
+vec3 S=directionalLights[0].direction;float sz=dot(N,S);if(sz>.03){vec2 q=vec2(dot(S,G),dot(S,U))/max(sz,.14)*hS;float o=0.,st=(.07-z)/6.;for(int i=1;i<=6;i++){float w=st*(float(i)-.35);o=max(o,(hz_(u+q*w)-(z+w))*7.);}hsh=1.-kf*smoothstep(.12,.75,o);}
 #endif
 {float a0=hz_(u);float av=texture2D(hT,u,3.4).r*1.67-.42;hsh*=1.;diffuseColor.rgb*=mix(1.,clamp(1.-(av-a0)*1.15,.45,1.08),kf);}}}
 #ifdef USE_MAP
@@ -382,7 +382,7 @@ function init(){
   {const [c,g]=cv(512,512);g.fillStyle='#e4dccb';g.fillRect(0,0,512,512);noise(g,512,512,900,.16);stains(g,512,512,40);mats.shop=shopMat();mats.pl=detail(new T.MeshStandardMaterial({map:tex(c),vertexColors:true,roughness:.92,envMapIntensity:.5}))}
   {const [c,g]=cv(1,1);const m=itex('w1'),n=itex('w1_n',false);mats.st=detail(new T.MeshStandardMaterial({map:cropTex('g0'),vertexColors:true,roughness:.9,envMapIntensity:.5}))}
   {const [c,g]=cv(8,64),q=g.createLinearGradient(0,0,0,64);q.addColorStop(0,'rgba(30,20,12,0)');q.addColorStop(1,'rgba(30,20,12,.62)');g.fillStyle=q;g.fillRect(0,0,8,64);const t=tex(c);t.wrapT=T.ClampToEdgeWrapping;mats.ao=new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:-60})}
-  PPL.vend=PPL.bare;IMG.p_vend_n=IMG.p_bare_n;return ['نرصف الشوارع…',()=>{nasifMat();initFields();clearSites();clearNaghi();clearBarha();clearCafe();EL=1;buildGround();buildRingGround();EL=0},'نبني البيوت…',buildHouses,()=>{EL=1;buildRing();EL=0},()=>{buildLandmarks();EL=1;findPlaces();EL=0},'نفتح الدكاكين…',()=>{EL=1;buildShops();EL=0},()=>{buildGates();buildSites()},()=>{EL=1;buildMahmal();buildNaghi();buildBarha();EL=0;buildMinarets()},()=>{EL=1;LOW=true;buildProps();buildStreetLife();placeKiosks();LOW=false;EL=0},()=>{EL=1;buildMuseum();buildBay();buildCafes();buildBoats();lampPools();buildScooter();EL=0},'ينزل الناس إلى السوق…',()=>{hero=person('hero',1,true);PPL.hero=null},...['red','white','old','bare','abaya'].map(k=>()=>{CREW[k]=person(k,CAP)}),()=>{CREW.vend=person('vend',12);CREW.ihram=STUB;for(const k of LP_)CREW[k]=CREW[ALT_[k]];for(const k of SITK)CREW[k]=STUB;buildPeople();EL=1;buildLabels();EL=0;for(const {m,l} of tags)if(EOLD.has(l.n))m.layers.set(0)},'نضيء المكان…',()=>{FT.pack();FM.pack();initBlades()},flush,()=>{giInit();POST.init()}];
+  PPL.vend=PPL.bare;IMG.p_vend_n=IMG.p_bare_n;return ['نرصف الشوارع…',()=>{nasifMat();initFields();clearSites();clearNaghi();clearBarha();clearCafe();EL=1;buildGround();buildRingGround();EL=0},'نبني البيوت…',buildHouses,()=>{EL=1;buildRing();EL=0},()=>{buildLandmarks();EL=1;findPlaces();EL=0},'نفتح الدكاكين…',()=>{EL=1;buildShops();EL=0},()=>{buildGates();buildSites()},()=>{EL=1;buildMahmal();buildNaghi();buildBarha();EL=0;buildMinarets()},()=>{EL=1;LOW=true;buildProps();buildStreetLife();placeKiosks();LOW=false;EL=0},()=>{EL=1;buildMuseum();buildBay();buildCafes();buildBoats();lampPools();buildScooter();EL=0},'ينزل الناس إلى السوق…',()=>{hero=person('hero',1,true);PPL.hero=null},...['red','white','old','bare','abaya'].map(k=>()=>{CREW[k]=person(k,CAP)}),()=>{CREW.vend=person('vend',12);CREW.ihram=STUB;for(const k of LP_)CREW[k]=CREW[ALT_[k]];for(const k of SITK)CREW[k]=STUB;buildPeople();EL=1;buildLabels();EL=0;for(const {m,l} of tags)if(EOLD.has(l.n))m.layers.set(0)},'نضيء المكان…',()=>{FT.pack();farDetail();FM.pack();initBlades()},flush,()=>{giInit();POST.init()}];
 }
 // قصّ جزء من خامة وتكراره (حجر الواجهات بلا نوافذ)
 function cropTex(){return itex('stc')}
@@ -997,6 +997,37 @@ function buildRos(){
   instanced(merge(parts),mat,ros.filter(r=>!r[5]),set,130);instanced(merge(parts.concat(crown)),mat,ros.filter(r=>r[5]),set,130);
 }
 
+/* المباني البعيدة: رواشين وبلكونات وشرفات سطح مبسطة تظهر حين يختفي المجسم القريب، فلا تصير الواجهة مسطحة.
+   مصفوفات ثابتة لكل مربع: لا يُرفع شيء لكرت الشاشة أثناء الحركة. النسخة القريبة من المجسم تُطوى في الشيدر */
+const FARU={m:{value:0},r:{value:0}};
+const farHide=(m,u)=>{const f=m.onBeforeCompile,K=m.customProgramCacheKey();m.onBeforeCompile=(sh,r)=>{f(sh,r);sh.uniforms.fHide=u;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float fHide;').replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\n{vec2 q=(modelMatrix*instanceMatrix[3]).xz-cameraPosition.xz;if(dot(q,q)<fHide*fHide)transformed=vec3(0.);}\n#endif')};m.customProgramCacheKey=()=>K+'far';return m};
+let FARG=null;function farGeo(){if(FARG)return FARG;
+  // وجوه صندوق بلا الخلف: f أمام، s جانبان، t أعلى، b أسفل
+  const box=(x0,x1,z0,z1,dep,c,k='fst',y0=0)=>{const P=[],N=[],U=[],Q=(a,b,d,e,n,u)=>{for(const i of[0,1,2,0,2,3]){P.push(...[a,b,d,e][i]);N.push(...n);U.push(...(u?u[i]:[.02,.02]))}},A=y0;
+    if(k.includes('f'))Q([x0,z0,dep],[x1,z0,dep],[x1,z1,dep],[x0,z1,dep],[0,0,1],k.includes('u')&&[[0,.0278],[.722,.0278],[.722,.95],[0,.95]]);
+    if(k.includes('s')){const u=k.includes('u')&&[[.778,.0278],[1,.0278],[1,.95],[.778,.95]];Q([x1,z0,dep],[x1,z0,A],[x1,z1,A],[x1,z1,dep],[1,0,0],u);Q([x0,z0,A],[x0,z0,dep],[x0,z1,dep],[x0,z1,A],[-1,0,0],u)}
+    if(k.includes('t'))Q([x0,z1,dep],[x1,z1,dep],[x1,z1,A],[x0,z1,A],[0,1,0]);if(k.includes('b'))Q([x0,z0,A],[x1,z0,A],[x1,z0,dep],[x0,z0,dep],[0,-1,0]);
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));return [g,c]};
+  const rail=(x,dep,c,f)=>[box(-x,x,-.16,.04,dep,f,'fstb'),box(-x,x,.88,1.0,dep,c,'ftb',dep-.12),box(-x,-x+.1,.04,1,dep,c,'s'),box(x-.1,x,.04,1,dep,c,'s')],
+    solid=(x,dep,w,f)=>[box(-x,x,-.16,1.04,dep,w,'fsb'),box(-x,x,1.04,1.05,dep,f,'t',dep-.12),box(-x,x,.04,.05,dep-.1,'#8d8474','t')],
+    A={w:'#e9ddc6',f:'#f5eee0'},B={f:'#f4f3f0'};
+  const crest=()=>{const P=[],N=[];for(let i=0;i<8;i++){const x=-1.75+i*.5;for(const [z,s] of[[.02,1],[-.09,-1]]){P.push(x-.19*s,.05,z,x+.19*s,.05,z,x,.46,z);for(let k=0;k<3;k++)N.push(0,0,s)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));return [[g,'#f3ecdf']]};
+  const M={A1:solid(1.75,1.05,A.w,A.f),A6:rail(1.75,1.05,A.f,A.f),
+    B1:[...rail(1.72,1.25,'#a9b4b4',B.f),box(-1.72,1.72,3.38,3.46,1.25,B.f,'fsb')],B4:[...rail(1.72,1.25,'#3a3c3e',B.f),box(-1.72,1.72,3.38,3.46,1.25,B.f,'fsb')],
+    B0:[box(-1.62,1.62,2.78,2.88,.42,B.f,'fstb'),box(-1.62,1.62,.45,.55,.42,B.f,'fstb')],C6:rail(1.3,.85,'#3a3c3e','#fbf7ee'),T2:crest()};
+  const G={};for(const k in M)G[k]=merge(M[k]);
+  G.ros=merge([box(-1.28,1.28,.2,3.2,.78,'#ffffff','fsbu'),box(-1.46,1.46,3.18,3.36,1.05,'#ffffff','fstb')]);
+  const m=farHide(detail(new T.MeshStandardMaterial({vertexColors:true,roughness:.88,envMapIntensity:.42}),.5,.9),FARU.m),r=farHide(pbr('ros',{roughness:.66,envMapIntensity:.6}),FARU.r);
+  return FARG={G,m,r}}
+function farDetail(){const {G,m,r}=farGeo(),C=230,AL={B6:'B1',B3:'B0',B5:'B0'},L=new Map(),q_=EL,O=new T.Object3D(),col=new T.Color(),
+    put=(e,k,x,y,a,sx,s,z,c)=>{const K=e+'|'+k+'|'+Math.floor(x/C)+'|'+Math.floor(y/C);(L.get(K)||L.set(K,[]).get(K)).push([x,y,a,sx,s,z,c])};
+  for(const o of FM.cells.values())if(o.l)for(const [n_,x,y,a,s,sx,z,c] of o.l){const n=AL[n_]||n_;
+    if(n==='R0')put(o.e,'ros',x-Math.sin(a)*.803,y+Math.cos(a)*.803,a,sx,1,z,[c[0]/.245,c[1]/.125,c[2]/.070]);
+    else if(n==='C1'||n==='C4')put(o.e,'mrs',x,y,a,sx*.97,.84,z+.28,[c[0]*.85,c[1]*.75,c[2]*.70]);else if(G[n])put(o.e,n,x,y,a,sx,s,z,c||[1,1,1])}
+  for(const [K,l] of L){const [e,k]=K.split('|'),R=k==='ros'||k==='mrs',M=new T.InstancedMesh(G[R?'ros':k],k==='ros'?r:k==='mrs'?(farDetail.r2=farDetail.r2||farHide(pbr('ros',{roughness:.66,envMapIntensity:.6}),FARU.m)):m,l.length);let X=0,Y=0;
+    l.forEach(([x,y,a,sx,s,z,c],i)=>{O.position.set(x,z,-y);O.rotation.set(0,a,0);O.scale.set(sx,s,1);O.updateMatrix();M.setMatrixAt(i,O.matrix);M.setColorAt(i,col.setRGB(...c));X+=x/l.length;Y+=y/l.length});
+    let rad=0;for(const q of l)rad=Math.max(rad,Math.hypot(q[0]-X,q[1]-Y));M.castShadow=false;M.receiveShadow=true;M.frustumCulled=false;M.visible=false;EL=+e;scene.add(M);far.push({m:M,x:X,y:Y,r:(R?430:k==='T2'?260:330)+rad,R:rad+3,e:+e})}
+  EL=q_}
 /* أبواب المدينة */
 /* بوابتا باب مكة وباب شريف، ومتحف الاتحاد */
 let MUS=null;
@@ -1177,7 +1208,7 @@ async function buildEra(){const D=LMD.era,st=async()=>{await nap(0)};ERL=2;EL=2;
  for(let i=0;i<130;i++){const x=-480+r()*1000,y=-470+r()*920;if(!inW(x,y)||blocked(x,y)||blocked(x+1,y)||blocked(x-1,y)||roadD(x,y)<1.6||wallD(x,y)<4)continue;FT.add(r()<.62?'date':'neem',x,y,r()*6.3,.8+r()*.4);LOW=true;addSolid(circ(x,y,.3,6));LOW=false}
  // سنابيك عند الرصيف
  for(const [k,x,y,a] of[['dhow',-520,-54,.1],['dhow',-534,-79,3.2],['dhow',-612,-206,.05],['dhow',-598,-239,3.1],['dhow',-690,-150,1.2],['dhow',-720,-300,.4],['dhow',-660,-20,2.4],['dhow',-760,40,.9],['dhow',-820,-180,.2],['dhow',-640,170,1.9],['dhow',-900,-60,1.1]]){const Gp=new T.Group(),Q=LMD.cafe;for(const g of LU(Q[k])){const m=new T.Mesh(g.geo||(g.geo=lmGeo(Q[k],g)),lmMat(g.m));m.castShadow=false;m.receiveShadow=true;Gp.add(m)}Gp.position.set(x,k==='dhow'?.25:.12,-y);Gp.rotation.y=a;Gp.rotation.order='YXZ';scene.add(Gp);BT.push({k,x,y,a,p:r()*6,g:Gp})}
- flush();EL=2;FT.pk();FM.pk();
+ flush();EL=2;FT.pk();farDetail();FM.pk();
  // لوحات أسماء الأماكن القديمة
  for(const l of ERLM()){const m=new T.Sprite(new T.SpriteMaterial({map:plate(l.n),transparent:true,depthTest:true,depthWrite:false,fog:false}));m.position.set(l.x,l.h||9,-l.y);m.renderOrder=30;m.visible=false;scene.add(m);tags.push({m,l})}
  {const q=RSM(22,4.88);led('البنط',q[0],q[1],7.45,5,87*PI/180,{c:'#3a2415',gl:0,d:.16})}
@@ -2210,7 +2241,7 @@ function setLv(n,keep){LV=n;const L=LVS[n];POST.q=L.q;FK=L.fk;const p=Math.min(D
 let pr=Math.min(DPR_,LVS[LV].pr);function size(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(pr);renderer.setSize(w,h,false);if(POST.size)POST.size(Math.round(w*pr),Math.round(h*pr));cam.aspect=w/h;cam.fov=w<h?78:66;cam.updateProjectionMatrix();if(DRN)DRN.n=0;if(!$('map').hidden)drawMap()}addEventListener('resize',size);
 let last=0,hud=0,ft=16,ftN=0,sx=1e9,sy=1e9;
 let FK=1,NOSH=false;function cullV(){igStep();const x=cam.position.x,y=-cam.position.z,a=-Math.sin(P.yaw),b=Math.cos(P.yaw),{up,h}=wedge(.08),ch=Math.cos(h),sh=Math.sin(h);for(const f of far)if(!f.st){if(!f.on){f.m.visible=false;continue}const dx=f.x-x,dy=f.y-y,r=(f.R||50),w=dx*a+dy*b;f.m.visible=up||w>-r&&Math.abs(dx*b-dy*a)*ch-w*sh<r+4}}
-function cull(all){if(all){igX=1e9;igJ=null}lodStep();for(const f of far)f.m.visible=f.on=Math.hypot(f.x-cam.position.x,f.y+cam.position.z)<f.r*FK}
+function cull(all){FARU.m.value=58*(FK<1?.75:1)-2;FARU.r.value=146*FK-5;if(all){igX=1e9;igJ=null}lodStep();for(const f of far)f.m.visible=f.on=Math.hypot(f.x-cam.position.x,f.y+cam.position.z)<f.r*FK&&(!f.e||f.e===ERL)}
 function frame(ms){requestAnimationFrame(frame);if(CINE){last=ms;return}if(SNAP&&playing){tick(.0001,ms/1000);cine();return}const raw=ms-last;last=ms;if(document.hidden)return;dtS+=(clamp(raw,0,50)-dtS)*(Math.abs(raw-dtS)<9?.22:1);const dt=clamp(dtS/1000,0,.05),t=ms/1000;tick(dt,t);
   // تقييم مستمر: ينزل مستوى عند البطء، ويرتفع عند الراحة
   if(playing&&raw<200&&window.__late){ft=ft*.95+raw*.05;ftN++;if(ftN>70&&ft>(LV>1?24:29)&&LV>0){ftN=-40;lvMax=LV-1;ft=20;setLv(LV-1,true)}else if(ftN>420&&ft<18.6&&LV<lvMax){ftN=0;setLv(LV+1,true)}}}

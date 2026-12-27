@@ -37,6 +37,7 @@ buildings/houses.js
 buildings/nasif.js
 core/culling-instances.js
 buildings/rawashin.js
+buildings/far-detail.js
 buildings/gates.js
 characters/cafes.js
 characters/ball-kids.js
