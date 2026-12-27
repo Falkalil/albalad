@@ -1,10 +1,12 @@
 /* ---------- الدورة ---------- */
 let dtS=16;const DPR_=devicePixelRatio||1,LVS=[{q:1,pr:.8,fk:.5,sh:0},{q:1,pr:.95,fk:.62,sh:1},{q:1,pr:1.2,fk:.8,sh:1},{q:1,pr:1.5,fk:1,sh:1},{q:2,pr:MOB||TBL?1.75:2,fk:1,sh:1}];let LV=MOB?2:TBL?3:4,lvUp=0,lvMax=4;try{const v=JSON.parse(localStorage.getItem(KEY+'-lv'));if(v>=0&&v<5)LV=Math.max(1,v)}catch(e){}if(window.__fast)LV=4;
-/* الوضوح: اختيار اللاعب من القائمة. 0 سلس (دقة منخفضة ومؤثرات أقل)، 1 متوازن (الدقة تتبع مستوى الأداء)، 2 عالٍ (دقة ثابتة قريبة من دقة الشاشة).
+/* الوضوح: اختيار اللاعب من القائمة. 0 سلس (دقة منخفضة ومؤثرات أقل)، 1 متوازن (الدقة تتبع مستوى الأداء)، 2 عالٍ (دقة ثابتة قريبة من دقة الشاشة)،
+   3 أقصى (دقة الشاشة كاملة وكل المؤثرات وظلال أدق، ولا تنخفض إلا تحت 22 إطارًا).
    في العالي تنخفض المؤثرات أولًا عند البطء، ثم الدقة درجة درجة عبر prK */
-const CQN=['سلس','متوازن','عالٍ'];let CQ=1,prK=1;try{const v=JSON.parse(localStorage.getItem(KEY+'-cq'));if(v===0||v===2)CQ=v}catch(e){}if(CQ===0){LV=Math.min(LV,2);lvMax=2}
-const prOf=n=>{const q=LVS[n].pr;return CQ===2?Math.max(Math.min(DPR_,q),(DPR_<1.5?1.5:Math.min(DPR_,2.5))*prK):Math.min(DPR_,CQ?q:Math.min(q,1))};
-function setCQ(n){CQ=n;prK=1;lvMax=n?4:2;ft=20;ftN=-40;try{localStorage.setItem(KEY+'-cq',n)}catch(e){}setLv(n?LV:Math.min(LV,2))}
+const CQN=['سلس','متوازن','عالٍ','أقصى'];let CQ=1,prK=1;try{const v=JSON.parse(localStorage.getItem(KEY+'-cq'));if(v===0||v===2||v===3)CQ=v}catch(e){}if(CQ===0){LV=Math.min(LV,2);lvMax=2}if(CQ===3)LV=4;
+const prOf=n=>{const q=LVS[n].pr;return CQ===3?Math.min(Math.max(DPR_,2),Math.sqrt(9e6/(innerWidth*innerHeight)))*prK:CQ===2?Math.max(Math.min(DPR_,q),(DPR_<1.5?1.5:Math.min(DPR_,2.5))*prK):Math.min(DPR_,CQ?q:Math.min(q,1))};
+function setCQ(n){CQ=n;prK=1;lvMax=n?4:2;ft=20;ftN=-40;try{localStorage.setItem(KEY+'-cq',n)}catch(e){}shRes();setLv(n===3?4:n?LV:Math.min(LV,2))}
+function shRes(){const s=!MOB||CQ===3?2048:1024,h=sun.shadow;if(h.mapSize.x===s)return;h.mapSize.set(s,s);if(h.map){h.map.dispose();h.map=null}shX=1e9}
 function setLv(n,keep){LV=n;const L=LVS[n];POST.q=L.q;FK=L.fk;const p=prOf(n);if(p!==pr){pr=p;size()}cull(1);FT.x=1e9;FM.x=1e9;if(!L.sh&&sun.castShadow){NOSH=true;sun.castShadow=false;for(const m of Object.values(mats))m.needsUpdate=true}if(keep)try{localStorage.setItem(KEY+'-lv',n)}catch(e){}}
 let pr=prOf(LV);function size(){const w=innerWidth,h=innerHeight;renderer.setPixelRatio(pr);renderer.setSize(w,h,false);if(POST.size)POST.size(Math.round(w*pr),Math.round(h*pr));cam.aspect=w/h;cam.fov=w<h?78:66;cam.updateProjectionMatrix();if(DRN)DRN.n=0;if(!$('map').hidden)drawMap()}addEventListener('resize',size);
 let last=0,hud=0,ft=16,ftN=0,sx=1e9,sy=1e9;
@@ -12,7 +14,7 @@ let FK=1,NOSH=false;function cullV(){igStep();const x=cam.position.x,y=-cam.posi
 function cull(all){FARU.m.value=58*(FK<1?.75:1)-2;FARU.r.value=146*FK-5;if(all){igX=1e9;igJ=null}lodStep();for(const f of far)f.m.visible=f.on=Math.hypot(f.x-cam.position.x,f.y+cam.position.z)<f.r*FK&&(!f.e||f.e===ERL)}
 function frame(ms){requestAnimationFrame(frame);if(CINE){last=ms;return}if(SNAP&&playing){tick(.0001,ms/1000);cine();return}const raw=ms-last;last=ms;if(document.hidden)return;dtS+=(clamp(raw,0,50)-dtS)*(Math.abs(raw-dtS)<9?.22:1);const dt=clamp(dtS/1000,0,.05),t=ms/1000;tick(dt,t);
   // تقييم مستمر: ينزل مستوى عند البطء، ويرتفع عند الراحة
-  if(playing&&raw<200&&window.__late){ft=ft*.95+raw*.05;ftN++;if(CQ===2&&LV<3&&prK>.6&&ftN>70&&ft>27){ftN=-40;ft=20;prK-=.15;setLv(LV)}else if(ftN>70&&ft>(LV>1?24:29)&&LV>0){ftN=-40;lvMax=LV-1;ft=20;setLv(LV-1,true)}else if(ftN>420&&ft<18.6&&LV<lvMax){ftN=0;setLv(LV+1,true)}}}
+  if(playing&&raw<200&&window.__late){ft=ft*.95+raw*.05;ftN++;if(CQ===3&&prK>.6){if(ftN>120&&ft>45){ftN=-40;ft=20;prK-=.15;setLv(LV)}}else if(CQ===2&&LV<3&&prK>.6&&ftN>70&&ft>27){ftN=-40;ft=20;prK-=.15;setLv(LV)}else if(ftN>70&&ft>(LV>1?24:29)&&LV>0){ftN=-40;lvMax=LV-1;ft=20;setLv(LV-1,true)}else if(ftN>420&&ft<18.6&&LV<lvMax){ftN=0;setLv(LV+1,true)}}}
 /* مسافة الكاميرا خلف اللاعب. كانت تقفز إلى رأسه إطارات قليلة كلما مرّ عمود أو أصيص أو زاوية بينهما، فيختفي ويظهر (وميض).
    الآن: تختار الكتف الأوسع، وتتجاهل العائق الرفيع العابر، وتقترب بتدرج ما دام مكانها خاليًا، وتقفز فقط إن صارت داخل جدار */
 const CMS={k:.42,s:.42,t:0,v:true};
