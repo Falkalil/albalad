@@ -20,6 +20,8 @@
 python3 tools/build.py              # src → index.html
 python3 tools/build.py --check      # هل index.html مطابق لـ src؟
 python3 tools/test/quick.py         # 4 مواقع وتقرير أخطاء، نحو 40 ثانية (--desk لمقاس الكمبيوتر)
+python3 tools/test/extra/who.py out     # الشخصيتان في كل الأوضاع، بعد أي تعديل في الشخصية
+python3 tools/work/hum/essam.py && python3 tools/pack.py p_essam   # إعادة بناء عصام (بعد unpack.py)، والاختيار في characters/choose.js
 python3 tools/test/extra/walls.py $PWD 2 0 60 walk   # هل تدخل الكاميرا أو اللاعب في الجدران؟ (walk أو scoot أو eye)
 python3 tools/test/extra/flicker.py $PWD    # وميض الأرض واختفاء الشخصية
 python3 tools/test/extra/smoothness.py $PWD scoot 600   # زمن كل إطار وما يُرفع لكرت الشاشة أثناء التنقل

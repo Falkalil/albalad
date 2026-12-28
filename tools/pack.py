@@ -14,7 +14,7 @@ def core(name,early):
     else:c.meta['stub'][k]=K.strip(K.J(name))
     if json.dumps(c.meta)!=old:K.dump('core',c)
 for name in sys.argv[1:]:
-    if name.startswith('p_'):p=K.Pk();p.meta=K.people(p,K.J(name),2 if name=='p_hero' else 3);K.dump(name,p)
+    if name.startswith('p_'):p=K.Pk();p.meta=K.people(p,K.J(name),2 if name in('p_hero','p_essam') else 3);K.dump(name,p)
     elif name=='cat':p=K.Pk();p.meta=K.generic(p,K.J(name));K.dump(name,p)
     elif name=='mods' or name in('lm_shafii','lm_mimar','lm_props','lm_front','lm_mast'):core(name,True)
     elif name.startswith('lm_'):

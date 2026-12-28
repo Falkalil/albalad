@@ -60,6 +60,7 @@ characters/crowd.js
 ui/name-plates.js
 lighting/day-night.js
 characters/player.js
+characters/choose.js
 cars/scooter.js
 map/pathfinding.js
 ui/hud-minimap.js
