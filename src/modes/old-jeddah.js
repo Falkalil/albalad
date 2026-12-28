@@ -11,7 +11,7 @@ const SHR=[[-560,900],[-552,420],[-540,300],[-512,190],[-500,60],[-478,-60],[-48
 const PIER=[[-479,-66,-543,-66,3.4],[-566,-222,-622,-222,4.2]];
 const eput=(D,k,L,r,sh=true)=>{if(L.length)for(const G of LU(D[k]))instanced(G.geo||(G.geo=lmGeo(D[k],G)),lmMat(G.m),L,(o,it)=>{o.rotation.y=it[3];if(it[4])o.scale.set(it[4],it[5]||1,it[6]||1);return 0},r,sh&&G.m!=='emis')};
 /* بناء المشهد القديم مرة واحدة عند أول دخول */
-async function buildEra(){const D=LMD.era,st=async()=>{await nap(0)};ERL=2;EL=2;ERB=1;ros.length=0;
+async function buildEra(){await zamLoad();const D=LMD.era,st=async()=>{await nap(0)};ERL=2;EL=2;ERB=1;ros.length=0;
  try{buildHouses();flush();EL=2;await st();
  // الأرض: تراب مدكوك، والبحر غربًا
  const hue=(c,k,o)=>hqMat(k,Object.assign({color:c,roughness:.98,envMapIntensity:.3},o)),pl=new T.PlaneGeometry(4200,3800);pl.rotateX(-PI/2);{const u=pl.attributes.uv,p=pl.attributes.position;for(let i=0;i<u.count;i++)u.setXY(i,p.getX(i)/5.2,-p.getZ(i)/5.2)}
@@ -28,6 +28,7 @@ async function buildEra(){const D=LMD.era,st=async()=>{await nap(0)};ERL=2;EL=2;
  const w=wallP(),WL=[],TW=[];w.forEach((a,i)=>{const b=w[(i+1)%w.length],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),A=Math.atan2(dy,dx);const nr=w.gap.has(i)||w.gap.has((i+w.length-1)%w.length)||i===29||i===32;if(!nr||i===30||i===31)TW.push([a[0],0,a[1],A,i===30||i===31?.62:1,i===30||i===31?.95:1,i===30||i===31?.62:1]);if(w.gap.has(i))return;const n=Math.max(1,Math.round(L/8));for(let k=0;k<n;k++){const t=(k+.5)/n;WL.push([a[0]+dx*t,0,a[1]+dy*t,A,L/n/8+.004])}addSolid([[0,-.7],[L,-.7],[L,.7],[0,.7]].flatMap(([u,v])=>[a[0]+Math.cos(A)*u-Math.sin(A)*v,a[1]+Math.sin(A)*u+Math.cos(A)*v]))});
  eput(D,'wall',WL,320);eput(D,'tower',TW,420);for(const t of TW)addSolid(circ(t[0],t[2],3.7*t[4],12));
  await st();
+ makeGrid();zamStatic();await st();
  // متاع وبسطات وفوانيس على الأسواق
  const G=[[],[],[],[]],lp=[],lh=[],bz=(k,x,y,a,r)=>{if(blocked(x,y)||blocked(x+r,y)||blocked(x-r,y)||blocked(x,y+r)||blocked(x,y-r))return false;G[k].push([x,0,y,a]);LOW=true;rectSolid(x,y,k===3?2.3:2.1,k===3?1.2:1.1,a);LOW=false;return true};
  along(['p'],8.5,.55,(x,y,a,r,cx,cy,s)=>{if(!inW(x,y)||Math.hypot(x+6,y+150)<13)return;const A=s>0?a+PI:a,h=rnd();if(h<.34){if(roadD(x,y)>1.2||r[2]>3.6){if(bz(3,x,y,A,1.0)){const c=Math.cos(A),q=Math.sin(A);efolk(pick(['bare','old','vend']),x-q*.95,y+c*.95,A);if(rnd()<.6)efolk(pick(['white','old','abaya','bare','niqab']),x+q*1.5+c*R(-.6,.6),y-c*1.5+q*R(-.6,.6),A+PI)}}}else if(h<.56)bz(rnd()*3|0,x,y,A,.7)});
@@ -51,9 +52,9 @@ async function buildEra(){const D=LMD.era,st=async()=>{await nap(0)};ERL=2;EL=2;
  // لوحات أسماء الأماكن القديمة
  for(const l of ERLM()){const m=new T.Sprite(new T.SpriteMaterial({map:plate(l.n),transparent:true,depthTest:true,depthWrite:false,fog:false}));m.position.set(l.x,l.h||9,-l.y);m.renderOrder=30;m.visible=false;scene.add(m);tags.push({m,l})}
  {const q=RSM(22,4.88);led('البنط',q[0],q[1],7.45,5,87*PI/180,{c:'#3a2415',gl:0,d:.16})}
- makeGrid();EGRID=grid;camelInit(D);caravans();hajFolk();setHaj(HAJ);giHook()}finally{EL=0;ERB=0}ERA0=true}
+ makeGrid();EGRID=grid;camelInit(D);caravans();zamMoving();hajFolk();setHaj(HAJ);giHook()}finally{EL=0;ERB=0}ERA0=true}
 const EXL=[['الميناء القديم',-505,-120,'هنا كانت السنابيك ترسو ببضائع الهند واليمن ومصر، ويحملها الحمّالون إلى الأسواق.',[-470,-120]],['البنط',-522,-244,'مبنى البنط على الرصيف: منه ينزل القادمون بالبحر، والحجاج أولهم. وهو اليوم متحف.',[-500,-262]],['باب البنط',-421.5,-246.7,'باب المدينة نحو البحر. موضعه هنا تقديري.',[-413,-248]],['مناخ الجمال',572,-54,'خارج باب مكة تُناخ الجمال وتُحمَّل، ومنه تمشي القوافل إلى مكة.',[560,-42]]];
-const ERLM=()=>EXL.map(([n,x,y,t,s])=>({n,x,y,s,t,h:n==='باب البنط'?10:9,g:[21.4855+y/110700,39.1876+x/103590],e:2}));
+const ERLM=()=>EXL.map(([n,x,y,t,s,h])=>({n,x,y,s,t,h:h||(n==='باب البنط'?10:9),g:[21.4855+y/110700,39.1876+x/103590],e:2}));
 const efolk=(k,x,y,a)=>{if(blocked(x,y))return;folk.push({k,still:1,x,y,a,a0:a,ph:rnd(),id:rnd(),w:0,s:R(.96,1.05),tk:.35,tz:0,tt:rnd()*8,e:2})};
 const ewalk=(k,q,o,v,m={})=>{const f=Object.assign({k,q,d:0,dir:1,o,v,x:0,y:0,a:0,ph:rnd(),w:1,s:R(.96,1.05),stop:0,t:1e9,e:2},m);let L=0;f.sg=[0];for(let i=0;i+3<q.length;i+=2)f.sg.push(L+=Math.hypot(q[i+2]-q[i],q[i+3]-q[i+1]));f.L=L;folk.push(f);return f};
 let SDT=null;function sandMat(c,road){if(!SDT){const N=512,H=new Float32Array(N*N);let q=11;const r=()=>(q=q*16807%2147483647)/2147483647;for(const [n,a] of[[4,.9],[9,.7],[23,.45],[61,.32],[128,.30],[256,.34]]){const g=Float32Array.from({length:n*n},r),f=t=>t*t*(3-2*t);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const u=x*n/N,v=y*n/N,i=u|0,j=v|0,a0=f(u-i),b0=f(v-j),I=(i+1)%n,J=(j+1)%n;H[y*N+x]+=a*((g[j*n+i]*(1-a0)+g[j*n+I]*a0)*(1-b0)+(g[J*n+i]*(1-a0)+g[J*n+I]*a0)*b0)}}

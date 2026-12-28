@@ -45,6 +45,7 @@ characters/ball-kids.js
 core/recorded-sound.js
 map/boats.js
 modes/old-jeddah.js
+modes/zaman.js
 modes/hajj.js
 modes/eid.js
 modes/treasures.js

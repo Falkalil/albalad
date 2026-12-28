@@ -23,6 +23,8 @@ python3 tools/test/quick.py         # 4 مواقع وتقرير أخطاء، ن�
 python3 tools/test/extra/who.py out     # الشخصيتان في كل الأوضاع، بعد أي تعديل في الشخصية
 python3 tools/work/hum/essam.py && python3 tools/pack.py p_essam   # إعادة بناء عصام (بعد unpack.py)، والاختيار في characters/choose.js
 python3 tools/test/extra/chase.py out   # مطاردات عصام بلاعب آلي (modes/chase.js، والحارس من tools/work/hum/guard.py)
+python3 tools/work/hum/zaman_people.py && python3 tools/work/lm/zaman.py && python3 tools/pack.py lm_zaman p_zsaq p_zham p_zshk p_zsab p_zdrv   # ملابس جدة زمان ودوابها، والتوزيع في modes/zaman.js
+python3 tools/test/extra/zaman.py out   # صور تفاصيل جدة زمان
 python3 tools/test/extra/walls.py $PWD 2 0 60 walk   # هل تدخل الكاميرا أو اللاعب في الجدران؟ (walk أو scoot أو eye)
 python3 tools/test/extra/flicker.py $PWD    # وميض الأرض واختفاء الشخصية
 python3 tools/test/extra/smoothness.py $PWD scoot 600   # زمن كل إطار وما يُرفع لكرت الشاشة أثناء التنقل
