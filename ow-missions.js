@@ -4,6 +4,7 @@
  * mission: { id, title, giver:{x,y}, after:[ids], reward, steps:[...] }
  * steps:   { do:'go', x, y, r, text, by:'foot'|'car' }   { do:'enter', text }   { do:'leave', text }
  *          { do:'collect', items:[ids], text }           { do:'visit', points:[{id,x,y}], r, text }
+ *          { do:'lose', text }  // done when the game sets ctx.lost (nobody is chasing any more); 'go' + hid:1 waits until ctx.hot is off
  *          { do:'talk', who, text, says:[lines] }        { do:'wait', seconds, text }
  *          any step may add: time (seconds allowed), maxHits (bumps allowed while driving)
  */
@@ -18,7 +19,7 @@
     }
     next() {
       const n = this.now; n.i++; n.t = 0; n.hits = 0; n.got = new Set(); n.was = false;
-      if (n.i >= n.m.steps.length) { const first = !this.done.has(n.m.id); this.done.add(n.m.id); if (first) this.points += n.m.reward || 0; this.now = null; this.on('pass', n.m) } else this.on('step', n.m.steps[n.i], n.i);
+      if (n.i >= n.m.steps.length) { const first = !this.done.has(n.m.id); this.done.add(n.m.id); if (first) this.points += n.m.reward || 0; this.now = null; this.on('pass', n.m, first) } else this.on('step', n.m.steps[n.i], n.i);
     }
     fail(why) { const m = this.now && this.now.m; this.now = null; if (m) this.on('fail', m, why) }
     /** Where the map arrow points: { x, y } or null. */
@@ -34,10 +35,11 @@
       if (s.maxHits != null) { const h = (c.hit || 0) > 2; if (h && !n.was) n.hits++; n.was = h; if (n.hits > s.maxHits) return this.fail('hits') }
       let ok = false;
       switch (s.do) {
-        case 'go': ok = near(s, s.r || 5) && (!s.by || (s.by === 'car') === !!c.driving) && (!c.driving || (c.speed || 0) < 3); break;
+        case 'go': ok = near(s, s.r || 5) && !(s.hid && c.hot) && (!s.by || (s.by === 'car') === !!c.driving) && (!c.driving || (c.speed || 0) < 3); break;
         case 'enter': ok = !!c.driving; break;
         case 'leave': ok = !c.driving; break;
         case 'talk': ok = c.talk === s.who; break;
+        case 'lose': ok = !!c.lost; break;
         case 'wait': ok = n.t >= s.seconds; break;
         case 'collect': for (const i of s.items) if (c.items && c.items.has(i)) n.got.add(i); ok = n.got.size === s.items.length; break;
         case 'visit': for (const p of s.points) if (!n.got.has(p.id) && near(p, s.r || 7)) { n.got.add(p.id); this.on('visit', p) } ok = n.got.size === s.points.length; break;

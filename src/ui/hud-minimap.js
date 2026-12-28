@@ -15,4 +15,6 @@ function mini(){const s=1.05;mg.setTransform(1,0,0,1,0,0);mg.fillStyle='#e7dac0'
   if(path.length){mg.strokeStyle='#c2371f';mg.lineWidth=4;mg.setLineDash([7,5]);mg.beginPath();mg.moveTo(P.x,-P.y);for(const p of path)mg.lineTo(p[0],-p[1]);mg.stroke();mg.setLineDash([])}
   for(const l of WORLD.lm){mg.beginPath();mg.arc(l.x,-l.y,l.k?3.6:5,0,7);mg.fillStyle=l===dest?'#c2371f':l.k?'#b5651d':'#1f7a6b';mg.fill();mg.strokeStyle='#fff';mg.lineWidth=2;mg.stroke()}
   {const g=MS.now?tgt:MS.done.has('saleh1')||ERA?null:saleh;if(g){let dx=g.x-P.x,dy=-(g.y-P.y);const d=Math.hypot(dx,dy),k=Math.min(1,95/d);mg.beginPath();mg.arc(P.x+dx*k,-P.y+dy*k,8,0,7);mg.fillStyle='#f0a020';mg.fill();mg.strokeStyle='#2a1710';mg.lineWidth=3;mg.stroke()}}
+  // حراس السوق: نقطة حمراء عند المطاردة
+  for(const g of GD.L){mg.beginPath();mg.arc(g.x,-g.y,5.5,0,7);mg.fillStyle=g.st==='chase'?'#e01b1b':'#6b1525';mg.fill();mg.strokeStyle='#fff';mg.lineWidth=2;mg.stroke()}
   mg.setTransform(1,0,0,1,120,120);mg.fillStyle='#c2371f';mg.strokeStyle='#fff';mg.lineWidth=4;mg.beginPath();mg.moveTo(0,-15);mg.lineTo(11,12);mg.lineTo(0,6);mg.lineTo(-11,12);mg.closePath();mg.stroke();mg.fill()}

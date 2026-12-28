@@ -7,6 +7,7 @@
 | خامات الجدران والأرضيات والخشب | Poly Haven — https://polyhaven.com | CC0 |
 | السماء والإضاءة المحيطة HDR: kloofendal_48d_partly_cloudy_puresky (نهار)، belfast_sunset_puresky (غروب)، kloppenheim_02_puresky (ليل) | Poly Haven — https://polyhaven.com/hdris | CC0 |
 | الناس وحركتهم | Microsoft Rocketbox — https://github.com/microsoft/Microsoft-Rocketbox | MIT |
+| حارس السوق | الجسم والرأس والحركة من Microsoft Rocketbox، والزي والقبعة مبنيان بالكود في `tools/work/hum/guard.py` | MIT |
 | شخصية عصام | الرأس واليدان وهيئة الثوب من Microsoft Rocketbox، والعمامة والسديري وتطريزهما مبنية بالكود في `tools/work/hum/essam.py` | MIT |
 | تفاصيل وجوه بعض الرجال: مسح رأس Lee Perry-Smith، أمثلة three.js | https://threejs.org — Infinite-Realities / Lee Perry-Smith | CC BY 3.0 |
 | أجسام وملابس أساسية لبعض الشخصيات | MakeHuman — http://www.makehumancommunity.org | CC0 |

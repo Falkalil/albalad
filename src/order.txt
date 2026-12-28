@@ -80,6 +80,7 @@ cars/drive-step.js
 cars/avoidance.js
 cars/sounds.js
 modes/missions.js
+modes/chase.js
 map/routes.js
 modes/time-seasons.js
 modes/ramadan-lanterns.js

@@ -20,7 +20,7 @@ const favs=()=>{if($('mfav').firstChild)return;for(const n of['البيك','ال
 $('mini').onclick=()=>{favs();openMap()};$('mx').onclick=()=>$('map').hidden=true;
 $('mw').onclick=()=>{goTo(B.sel);auto=false;autoUI();if(car){$('bAuto').hidden=true;reroute()}$('map').hidden=true};
 function jump(l){endDrone();endSwing();offRoof();leave(true);if(sc)sc.v=0;[P.x,P.y]=collide(l.s[0],l.s[1]);V.x=V.y=0;if(l.t)P.yaw=Math.atan2(-(l.x-P.x),l.y-P.y);P.pitch=l.t?.12:0;HA.yaw=P.yaw+PI;camD=1;path=[];dest=null;auto=false;autoUI();$('bAuto').hidden=true;drawDots();carded=null}
-$('mj').onclick=()=>{jump(B.sel);$('map').hidden=true};
+$('mj').onclick=()=>{if(chNo()){$('map').hidden=true;return}jump(B.sel);$('map').hidden=true};
 $('bAuto').onclick=()=>{auto=!auto;if(auto&&dest)goTo(dest,true);autoUI()};
 $('bSc').onclick=()=>scoot();$('bRun').onclick=()=>{I.run=!I.run;$('bRun').setAttribute('aria-pressed',I.run)};$('bNight').onclick=()=>{if(!INS)setHour([17.6,20.5,9][isNight])};$('bView').onclick=()=>{if(DRN)return dBig();third=!third;$('bView').textContent=third?'من عيني':'من خلفي'};
 

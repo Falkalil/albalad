@@ -19,7 +19,7 @@ for i in range(n):P[f'e{i}']=b[i]
 ev=[k for k in E if var(k)];kx=[k for k in ev if k.endswith('.ktx2')];pw=[k for k in ev if k not in kx];P['eb']=pw;P['es']=['s/'+k for k in pw];P['ek']=['s/'+k for k in kx];P['u0']=kx[::2];P['u1']=kx[1::2]
 for i,g in enumerate(G):P[f'l{i}']=[k for k in g if not var(k)]
 lv=[k for g in G for k in g if var(k)];P['lb']=lv;P['ls']=['s/'+k for k in lv]
-P['fb']=['f/'+k for k in sorted(os.listdir('d/f'))];P['rooms']=['lm_rooms.bin'];P['h1']=['p_essam.bin'];hw=['p_essam.webp','p_essam_n.webp'];P['hb']=hw;P['hs']=['s/'+k for k in hw];P['snd']=['amb.mp3','vo.mp3'];F={};K={}
+P['fb']=['f/'+k for k in sorted(os.listdir('d/f'))];P['rooms']=['lm_rooms.bin'];P['h1']=['p_essam.bin'];hw=['p_essam.webp','p_essam_n.webp'];P['hb']=hw;P['hs']=['s/'+k for k in hw];P['h2']=['p_guard.bin'];gw=['p_guard.webp','p_guard_n.webp'];P['gb']=gw;P['gs']=['s/'+k for k in gw];P['snd']=['amb.mp3','vo.mp3'];F={};K={}
 for p,ks in P.items():
     o=8;buf=[b'BALADPK1']
     for k in ks:x=open('d/'+k,'rb').read();F[k]=[p,o,len(x)];o+=len(x);buf.append(x)
