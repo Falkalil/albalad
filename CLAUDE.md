@@ -25,6 +25,10 @@ python3 tools/work/hum/essam.py && python3 tools/pack.py p_essam   # إعادة 
 python3 tools/test/extra/chase.py out   # مطاردات عصام بلاعب آلي (modes/chase.js، والحارس من tools/work/hum/guard.py)
 python3 tools/work/hum/zaman_people.py && python3 tools/work/lm/zaman.py && python3 tools/pack.py lm_zaman p_zsaq p_zham p_zshk p_zsab p_zdrv   # ملابس جدة زمان ودوابها، والتوزيع في modes/zaman.js
 python3 tools/test/extra/zaman.py out   # صور تفاصيل جدة زمان
+python3 tools/work/lm/nasif_in.py nasif1 && python3 tools/pack.py lm_nasif   # غرف بيت نصيف (nasif وnasif1 وnasif3 وnasif4 وnasif5)، والأبواب بينها FLR_ في buildings/nasif-floors.js
+python3 tools/work/lm/mall.py && python3 tools/pack.py lm_mall   # المحمل من الداخل (10 دقائق)، والحركة في buildings/mall-inside.js. الدور العلوي RF=3 فأكثر
+python3 tools/work/lm/corn_in.py && python3 tools/pack.py lm_corn   # مركز الكورنيش من الداخل
+python3 tools/test/extra/inside.py out   # يمر بكل الأبواب والسلالم الداخلية ويمشي ويصوّر
 python3 tools/test/extra/walls.py $PWD 2 0 60 walk   # هل تدخل الكاميرا أو اللاعب في الجدران؟ (walk أو scoot أو eye)
 python3 tools/test/extra/flicker.py $PWD    # وميض الأرض واختفاء الشخصية
 python3 tools/test/extra/smoothness.py $PWD scoot 600   # زمن كل إطار وما يُرفع لكرت الشاشة أثناء التنقل

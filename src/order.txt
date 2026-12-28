@@ -94,6 +94,7 @@ modes/story-missions.js
 buildings/room-textiles.js
 buildings/interiors.js
 buildings/nasif-floors.js
+buildings/mall-inside.js
 buildings/interiors-doors.js
 core/warm-up.js
 core/play-step.js

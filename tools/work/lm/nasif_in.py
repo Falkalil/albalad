@@ -2,7 +2,7 @@
 الضوء مخبوز بـ Cycles (مباشر ومنعكس) في رؤوس الشبكة.
   python3 tools/work/lm/nasif_in.py [غرفة…] && python3 tools/pack.py lm_nasif"""
 import os,sys;os.chdir(os.path.dirname(os.path.abspath(__file__)));sys.path.insert(0,'.')
-import core;PAT=['wall','rug0','rug1','rug2','kilim','plush','flor','ikat','flow','pearl','latt','plank','art','brick','blom'];core.MATS+=PAT
+import core;PAT=['wall','rug0','rug1','rug2','kilim','plush','flor','ikat','flow','pearl','latt','plank','art','brick','blom'];core.MATS+=PAT;TINT=['wall','brick','plank'];BASE=['wall','stone']
 from core import *
 from kiosk import Pl
 import random,time
@@ -18,6 +18,11 @@ def rect(q,u0,u1,z0,z1,o,mat,c,g=(0,0,0),uv=False):quad(q.m,[q.P(u0,z0,o),q.P(u1
 def plan(m,x0,x1,y0,y1,z,mat,c,uv=False,up=1,rot=0):
     U=[(0,0),(1,0),(1,1),(0,1)];U=U[rot:]+U[:rot];quad(m,[(x0,y0,z),(x1,y0,z),(x1,y1,z),(x0,y1,z)],(0,0,up),mat,c,U if uv else None)
 def qb(q,u0,u1,z0,z1,o0,o1,mat,c,b=0,seg=2):
+    if min(abs(q.u[0]),abs(q.u[1]))>.01:   # جدار مائل: الصندوق يدور معه
+        C=q.P((u0+u1)/2,(z0+z1)/2,(o0+o1)/2);T=Matrix.Translation(C)@Matrix.Rotation(math.atan2(q.u[1],q.u[0]),4,'Z');x,y,z=abs(u1-u0)/2,abs(o1-o0)/2,(z1-z0)/2
+        if b:q.m.obj(bevbox(-x,x,-y,y,-z,z,b,seg),mat,c,mat4=T)
+        else:t=M();t.box(-x,x,-y,y,-z,z,mat,c);q.m.add(t,T)
+        return
     A,B=q.P(u0,0,o0),q.P(u1,0,o1);x0,x1=sorted((A[0],B[0]));y0,y1=sorted((A[1],B[1]))
     if b:q.m.obj(bevbox(x0,x1,y0,y1,z0,z1,b,seg),mat,c)
     else:q.m.box(x0,x1,y0,y1,z0,z1,mat,c)
@@ -493,8 +498,21 @@ def coral():
     for x,y in((-1.3,-2.4),(1.3,-2.4),(-1.2,3.7),(1.2,3.7)):bulb(r,x,y,3.35,H-.26,70)
     r.lamps=[(0,1.2,2.8,9),(0,-2.6,2.7,6),(0,4.0,2.6,5)];return r
 # ---- الخبز
+def grid(F,maxe):
+    """يقسم الرباعيات الكبيرة شبكة منتظمة، فلا يترك تقسيم الأضلاع مثلثات مقلوبة"""
+    G=[]
+    for f in F:
+        P=f[0]
+        if len(P)!=4:G.append(f);continue
+        p=np.array(P);L=np.linalg.norm(np.roll(p,-1,0)-p,axis=1);nu,nv=math.ceil(max(L[0],L[2])/maxe-1e-6),math.ceil(max(L[1],L[3])/maxe-1e-6)
+        if nu<2 and nv<2:G.append(f);continue
+        nu,nv=max(1,nu),max(1,nv);g=np.array(f[3],float);u=np.array(f[4],float) if f[4] else None;bl=lambda q,a,b:(q[0]*(1-a)+q[1]*a)*(1-b)+(q[3]*(1-a)+q[2]*a)*b
+        for i in range(nu):
+            for j in range(nv):
+                C=[(i/nu,j/nv),((i+1)/nu,j/nv),((i+1)/nu,(j+1)/nv),(i/nu,(j+1)/nv)];G.append(([tuple(bl(p,*c)) for c in C],f[1],f[2],[tuple(bl(g,*c)) for c in C],None if u is None else [tuple(bl(u,*c)) for c in C]))
+    return G
 def cook(r,maxe=.42,smp=220,ex=1.0):
-    m=r.m;bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete()
+    m=r.m;m.F=grid(m.F,maxe);bpy.ops.object.select_all(action='SELECT');bpy.ops.object.delete()
     for d in(bpy.data.meshes,bpy.data.lights,bpy.data.materials,bpy.data.curves):
         for x in list(d):d.remove(x)
     me=bpy.data.meshes.new('m');V=[];Fs=[]
@@ -510,8 +528,10 @@ def cook(r,maxe=.42,smp=220,ex=1.0):
     fid=np.empty(len(me.polygons),'i4');me.attributes['fid'].data.foreach_get('value',fid);fid=np.repeat(fid,3);alb=np.array([f[2] for f in m.F],'f4')[fid]
     a=me.color_attributes.new('alb','FLOAT_COLOR','CORNER');a.data.foreach_set('color',np.concatenate([np.clip(alb,.01,.85),np.ones((nl,1),'f4')],1).ravel());ca=me.color_attributes.new('ao','FLOAT_COLOR','CORNER');me.color_attributes.active_color=ca
     mt=bpy.data.materials.new('x');mt.use_nodes=True;nt=mt.node_tree;nt.nodes.clear();o=nt.nodes.new('ShaderNodeOutputMaterial');df=nt.nodes.new('ShaderNodeBsdfDiffuse');at=nt.nodes.new('ShaderNodeVertexColor');at.layer_name='alb';nt.links.new(at.outputs[0],df.inputs[0]);nt.links.new(df.outputs[0],o.inputs[0]);me.materials.append(mt)
+    if 'clear' in MATS:
+        t2=bpy.data.materials.new('t');t2.use_nodes=True;n2=t2.node_tree;n2.nodes.clear();o2=n2.nodes.new('ShaderNodeOutputMaterial');tb=n2.nodes.new('ShaderNodeBsdfTransparent');n2.links.new(tb.outputs[0],o2.inputs[0]);me.materials.append(t2);me.polygons.foreach_set('material_index',(np.array([f[1] for f in m.F])[fid[::3]]==MATS.index('clear')).astype('i4'))
     for x,y,z,I,rad in r.L:l=bpy.data.lights.new('p','POINT');l.energy=I;l.color=(1,.80,.55);l.shadow_soft_size=rad;q=bpy.data.objects.new('p',l);q.location=(x,y,z);bpy.context.collection.objects.link(q)
-    for p,nn,w,h,I,c in r.A:l=bpy.data.lights.new('a','AREA');l.shape='RECTANGLE';l.size=w;l.size_y=h;l.energy=I;l.color=c;q=bpy.data.objects.new('a',l);q.location=p;q.rotation_mode='QUATERNION';q.rotation_quaternion=Vector((*nn,0)).to_track_quat('-Z','Z');bpy.context.collection.objects.link(q)
+    for p,nn,w,h,I,c in r.A:l=bpy.data.lights.new('a','AREA');l.shape='RECTANGLE';l.size=w;l.size_y=h;l.energy=I;l.color=c;q=bpy.data.objects.new('a',l);q.location=p;q.rotation_mode='QUATERNION';q.rotation_quaternion=Vector((*nn,0)[:3]).to_track_quat('-Z','Z');bpy.context.collection.objects.link(q)
     sc=bpy.context.scene;sc.render.engine='CYCLES';sc.cycles.device='CPU';sc.cycles.samples=smp;sc.cycles.max_bounces=5;sc.cycles.diffuse_bounces=5
     if not sc.world:sc.world=bpy.data.worlds.new('w')
     sc.world.use_nodes=True;sc.world.node_tree.nodes['Background'].inputs[1].default_value=0
@@ -523,7 +543,7 @@ def cook(r,maxe=.42,smp=220,ex=1.0):
     key=np.concatenate([np.round(co*400),np.round(d['n']*4)],1).astype(np.int64);_,iv=np.unique(key,axis=0,return_inverse=True);iv=iv.ravel();N=iv.max()+1;cn=np.bincount(iv,minlength=N)[:,None];av=lambda X:np.stack([np.bincount(iv,X[:,k],minlength=N) for k in range(3)],1)/cn;U=av(np.clip(E,0,np.percentile(E,99.7)))
     for _ in range(2):
         T=U[iv].reshape(-1,3,3);U=U*.5+av(np.repeat(T.mean(1),3,0))*.5
-    E=U[iv];L=E.mean(1);wl=np.isin(mat,[MATS.index(k) for k in('wall','stone')]);md=np.median(L[wl]);E=E/md*.80*ex;k=1-np.exp(-(E+.085)*1.15);pat=np.isin(mat,[MATS.index(p) for p in PAT if p not in('wall','brick','plank')]);col=np.where(pat[:,None],1.,d['col']);d['col']=np.clip(col*k,0,1)
+    E=U[iv];L=E.mean(1);wl=np.isin(mat,[MATS.index(k) for k in BASE]);md=np.median(L[wl]);E=E/md*.80*ex;k=1-np.exp(-(E+.085)*1.15);pat=np.isin(mat,[MATS.index(p) for p in PAT if p not in TINT]);col=np.where(pat[:,None],1.,d['col']);d['col']=np.clip(col*k,0,1)
     d['ux']=ux;return d
 def packu(d):
     """مثل pack مع إحداثيات خامة صريحة للسجاد واللوحات (×100)"""
