@@ -19,7 +19,7 @@ for name in sys.argv[1:]:
     elif name=='mods' or name in('lm_shafii','lm_mimar','lm_props','lm_front','lm_mast'):core(name,True)
     elif name.startswith('lm_'):
         p=K.Pk();p.meta=K.lm(p,K.J(name));K.dump(name,p)
-        if name not in('lm_rooms','lm_zaman'):core(name,False)
+        if name not in('lm_rooms','lm_zaman','lm_nasif','lm_mall'):core(name,False)
     else:sys.exit('غير معروف: '+name)
 M={}
 for r in('d/','d/s/','d/f/'):

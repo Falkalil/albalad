@@ -91,6 +91,7 @@ ui/photo.js
 ui/menu.js
 core/ambient-sound.js
 modes/story-missions.js
+buildings/room-textiles.js
 buildings/interiors.js
 buildings/nasif-floors.js
 buildings/interiors-doors.js
