@@ -37,6 +37,7 @@ python3 tools/test/extra/shots.py out "nasif;بيت نصيف;0;0;9"   # صور �
 python3 tools/test/extra/close.py out "sedan|suv|face|tree"   # لقطات قريبة بكاميرا حرة (بلا قائمة: المجموعة كلها)، و--var لتجربة ضبطات ألوان على اللقطة نفسها، وGAME= لنسخة أخرى
 (cd tools/work/lm && python3 carsx.py) && python3 tools/pack.py cars   # السيارات (25 ثانية)
 python3 tools/work/veg/trees.py && python3 tools/pack.py veg   # الأشجار والنخيل
+python3 tools/work/hum/gest_fbx.py && python3 tools/work/hum/gest.py && python3 tools/pack.py   # حركات الحديث والالتفات (RB=نسخة Microsoft-Rocketbox)، والاختيار في characters/gestures.js. أعدها بعد تغيير ترتيب رؤوس أي شخصية
 python3 tools/work/ph2/height.py && python3 tools/pack.py   # خرائط ارتفاع الحجر والبلاط، بعد تغيير خامة ميل
 bash tools/setup.sh blender         # مرة واحدة قبل سكربتات Blender
 python3 tools/pack.py lm_era        # بعد تغيير نموذج في tools/work/b6/t/

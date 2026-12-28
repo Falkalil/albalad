@@ -55,6 +55,7 @@ buildings/falah-cemeteries.js
 buildings/naghi.js
 buildings/qazzaz-square.js
 map/furniture.js
+characters/gestures.js
 characters/people.js
 characters/cats.js
 characters/crowd.js
