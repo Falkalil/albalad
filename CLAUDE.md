@@ -34,6 +34,9 @@ python3 tools/test/extra/walls.py $PWD 2 0 60 walk   # هل تدخل الكام�
 python3 tools/test/extra/flicker.py $PWD    # وميض الأرض واختفاء الشخصية
 python3 tools/test/extra/smoothness.py $PWD scoot 600   # زمن كل إطار وما يُرفع لكرت الشاشة أثناء التنقل
 python3 tools/test/extra/shots.py out "nasif;بيت نصيف;0;0;9"   # صور مستقرة للمقارنة: الاسم;المعلم;دوران;ميل;ساعة|...  (GAME=مجلد نسخة أخرى)
+python3 tools/test/extra/close.py out "sedan|suv|face|tree"   # لقطات قريبة بكاميرا حرة (بلا قائمة: المجموعة كلها)، و--var لتجربة ضبطات ألوان على اللقطة نفسها، وGAME= لنسخة أخرى
+(cd tools/work/lm && python3 carsx.py) && python3 tools/pack.py cars   # السيارات (25 ثانية)
+python3 tools/work/veg/trees.py && python3 tools/pack.py veg   # الأشجار والنخيل
 python3 tools/work/ph2/height.py && python3 tools/pack.py   # خرائط ارتفاع الحجر والبلاط، بعد تغيير خامة ميل
 bash tools/setup.sh blender         # مرة واحدة قبل سكربتات Blender
 python3 tools/pack.py lm_era        # بعد تغيير نموذج في tools/work/b6/t/

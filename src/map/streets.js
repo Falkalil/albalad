@@ -11,7 +11,7 @@ function buildGround(){
   const g=new T.PlaneGeometry(4200,3800,42,38);g.rotateX(-PI/2);const uv=g.attributes.uv,ps=g.attributes.position;for(let i=0;i<uv.count;i++)uv.setXY(i,ps.getX(i)/4.8,-ps.getZ(i)/4.8);const m=new T.Mesh(g,detail(new T.MeshStandardMaterial(Object.assign({roughness:.9,envMapIntensity:.32},{map:itex('conc'),normalMap:itex('conc_n',false),color:0xa39c90})),.7,1.5));m.receiveShadow=true;scene.add(m);
   ribbon(big,3.4,slab,1,2);ribbon(res,1.4,slab,2,2);ribbon(ped,.8,stone,3,2.5);ribbon(res,0,stone,4,2.5);
   ribbon([['','',30,[-6,-150,-5.9,-150]],['','',52,[-137,412,-136.9,412]],['','',42,[530,-15,530.1,-15]],['','',34,[-26,-491,-25.9,-491]],['','',27.4,[-521,-117.3,-418,-117.3]]],0,stone,5,2.5);
-  ribbon(big,0,tar,6,4);buildMarks(big);
+  ribbon(big,0,tar,6,2.3);buildMarks(big);
 
 }
 

@@ -1,5 +1,5 @@
 """خبز التظليل وتصدير السيارات للعبة"""
-import json,base64
+import json,base64,sys
 from core import *;import core
 from cars import *
 def go(k,lod):
@@ -14,6 +14,6 @@ def go(k,lod):
     p=np.diff(u[:,:3],axis=0,prepend=0).astype('<i2').T.copy();x=np.diff(i.ravel(),prepend=0).astype('<i2')
     return dict(N=len(u),p=b6(p),n=b6(u[:,3:6].astype('i1').T.copy()),c=b6(u[:,6:10].astype('u1').T.copy()),m=b6(u[:,10:12].astype('u1').T.copy()),i=b6(x))
 if __name__=='__main__':
-    O={}
-    for k,t in T.items():O[k]=dict(ax=list(t['ax']),R=t['R'],L=t['L'],W=t['W'],hi=go(k,0),lo=go(k,1))
+    O={};ks=sys.argv[1:] or list(T)
+    for k in ks:t=T[k];O[k]=dict(ax=list(t['ax']),R=t['R'],L=t['L'],W=t['W'],hi=go(k,0),lo=go(k,1))
     json.dump(O,open('/home/claude/work/b6/t/cars.json','w'));import gzip;print(len(gzip.compress(open('/home/claude/work/b6/t/cars.json','rb').read()))/1e6)

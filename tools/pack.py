@@ -13,7 +13,20 @@ def core(name,early):
     if early:c.meta['lm'][k]=K.lm(c,K.J(name))
     else:c.meta['stub'][k]=K.strip(K.J(name))
     if json.dumps(c.meta)!=old:K.dump('core',c)
+def core_swap(name):
+    """يستبدل كتلة cars أو veg داخل core.bin ويزيح مواضع ما بعدها"""
+    raw=zlib.decompress(open('d/core.bin','rb').read(),31);n=int.from_bytes(raw[:4],'little');m=json.loads(raw[8:8+n]);dat=raw[8+n:];R_=[]
+    def walk(x,f):
+        if isinstance(x,dict):
+            for k,v in x.items():
+                if k=='$':x[k]=[f(v[0],v[1]),v[1]]
+                elif k=='o' and isinstance(v,list) and all(isinstance(q,int) for q in v):x[k]=[f(q,0) if q>=0 else q for q in v]
+                else:walk(v,f)
+        elif isinstance(x,list):[walk(v,f) for v in x]
+    walk(m.pop(name),lambda o,l:(R_.append((o,o+l)),o)[1]);R_.sort();a,b=R_[0][0],max(q[1] for q in R_);assert sum(q[1]-q[0] for q in R_)==b-a,'الكتلة غير متصلة'
+    walk(m,lambda o,l:o-(b-a) if o>=b else (o if o<a or o+l<=a else 1/0));c=K.Pk();c.meta=m;c.put(dat[:a]+dat[b:]);c.meta[name]=K.generic(c,K.J(name));K.dump('core',c)
 for name in sys.argv[1:]:
+    if name in('cars','veg'):core_swap(name);continue
     if name.startswith('p_'):p=K.Pk();p.meta=K.people(p,K.J(name),2 if name in('p_hero','p_essam') else 3);K.dump(name,p)
     elif name=='cat':p=K.Pk();p.meta=K.generic(p,K.J(name));K.dump(name,p)
     elif name=='mods' or name in('lm_shafii','lm_mimar','lm_props','lm_front','lm_mast'):core(name,True)
