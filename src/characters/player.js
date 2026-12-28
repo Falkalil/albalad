@@ -8,7 +8,7 @@ function collide(x,y,r=.36,cm=false){if(RF)return roofCol(x,y);const x0_=x,y0_=y
       if(inn||bd<r){const s=inn?-1:1,L=bd||1e-4,ux=(x-bx)/L*s,uy=(y-by)/L*s,k=r+.001;x=bx+ux*k;y=by+uy*k;hit=true}}}if(!hit)break}if(cm)return camHit(x,y)?[x0_,y0_]:[x,y];if(!INS&&!DRN&&(camHit(x,y)||hit&&seam(x,y))&&!camHit(P.x,P.y)&&!seam(P.x,P.y))return [P.x,P.y];return INS?[x,y]:[clamp(x,LIM.x0,LIM.x1),clamp(y,LIM.y0,LIM.y1)]}
 // ما يبرز من الواجهات بارتفاع الرأس (روشان أرضي، لوحة، درفة) يوقف الجسم، ولا يحبس من كان داخله
 const headIn=(x,y)=>camVox(x,y,1.45),bodyStep=(ox,oy,x,y)=>{if(auto||RF||INS||!headIn(x,y)||headIn(ox,oy))return [x,y];if(!headIn(x,oy)&&!camHit(x,oy))return [x,oy];if(!headIn(ox,y)&&!camHit(ox,y))return [ox,y];return [ox,oy]};
-function move(dt){if(SWG)return;if(DRN)return droneStep(dt);if(car)return driveStep(dt);if(sc)return scootStep(dt);
+function move(dt){if(SWG)return;if(MRD)return rideStep(dt);if(DRN)return droneStep(dt);if(car)return driveStep(dt);if(sc)return scootStep(dt);
   let fx=I.mx,fy=I.my;const K=I.keys;if(K.KeyW||K.ArrowUp)fy=1;if(K.KeyS||K.ArrowDown)fy=-1;if(K.KeyD)fx=1;if(K.KeyA)fx=-1;if(K.ArrowLeft)P.yaw+=dt*1.9;if(K.ArrowRight)P.yaw-=dt*1.9;
   let m=Math.hypot(fx,fy);if(m>1){fx/=m;fy/=m;m=1}const run=I.run||I.edge||K.ShiftLeft||K.ShiftRight||false,sp=run?4.5:1.7;
   let wx,wy;if(m>.05){if(auto){auto=false;autoUI()}const s=Math.sin(P.yaw),c=Math.cos(P.yaw);wx=(-s*fy+c*fx)*sp;wy=(c*fy+s*fx)*sp}

@@ -1,0 +1,23 @@
+"""كاميرا السلالم داخل المحمل والكورنيش: يركب كل سلم ودرج بزوايا نظر مختلفة، ويقيس كم يسدّ الكاميرا سطح قريب أو ظهر سقف.
+  python3 tools/test/extra/ride_cam.py المجلد_الناتج [مجلد نسخة أخرى للمقارنة]"""
+import os,sys,threading,http.server,functools,base64
+from playwright.sync_api import sync_playwright as PW
+R=sys.argv[2] if len(sys.argv)>2 else os.path.abspath(__file__).split('/tools/test/')[0];O=sys.argv[1]+'/';os.makedirs(O,exist_ok=True);E=[]
+class H(http.server.SimpleHTTPRequestHandler):
+    def log_message(s,*a):pass
+S=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(H,directory=R));threading.Thread(target=S.serve_forever,daemon=True).start();U=f'http://127.0.0.1:{S.server_port}/'
+J="""()=>{const G=__g,VS='varying float vz;void main(){vec4 p=modelViewMatrix*vec4(position,1.);vz=-p.z;gl_Position=projectionMatrix*p;}',mt=new THREE.ShaderMaterial({vertexShader:VS,fragmentShader:'varying float vz;void main(){gl_FragColor=vec4(gl_FrontFacing?0.:1.,vz<.45?1.:0.,vz<1.1?1.:0.,1.);}',side:2}),W=78,Hh=150,rt=new THREE.WebGLRenderTarget(W,Hh),px=new Uint8Array(W*Hh*4),sc=new THREE.Scene();
+ window.T=n=>{for(let i=0;i<n;i++)G.tick(.05,window.tq=(window.tq||0)+.05)};
+ window.meas=()=>{const g=G.ML.G,ms=[];g.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.material&&!o.material.transparent&&!o.isPoints&&o.material.colorWrite!==false&&o.geometry.attributes.glow)ms.push(o)});if(!g.__v){g.__v=new THREE.Group();for(const o of ms){const m=new THREE.Mesh(o.geometry,mt);m.frustumCulled=false;g.__v.add(m)}g.__v.position.copy(g.position);sc.add(g.__v)}for(const c of sc.children)c.visible=c===g.__v;const r=G.renderer,q=r.getRenderTarget(),cc=r.getClearColor(new THREE.Color()).clone(),ca=r.getClearAlpha();r.setRenderTarget(rt);r.setClearColor(0,1);r.clear();r.render(sc,G.cam);r.readRenderTargetPixels(rt,0,0,W,Hh,px);r.setRenderTarget(q);r.setClearColor(cc,ca);let b=0,n=0,m=0;for(let i=0;i<px.length;i+=4){b+=px[i]>127;n+=px[i+1]>127;m+=px[i+2]>127}const k=px.length/4;return [b/k,n/k,m/k]}}"""
+with PW() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);g=b.new_context(viewport=dict(width=390,height=760),has_touch=True,service_workers='block').new_page();g.set_default_timeout(200000);g.on('pageerror',lambda e:(E.append(1),print('خطأ',(e.stack or str(e))[:600])))
+    g.route('**/*',lambda r:r.continue_() if r.request.url.startswith((U,'data:','blob:')) else r.abort());g.add_init_script("window.requestAnimationFrame=f=>0;window.__fast=1;window.__nd=1");g.goto(U+'index.html');g.wait_for_selector('#start:not([hidden])');g.wait_for_function('window.__late',polling=300);g.click('#go');ev=g.evaluate;ev("__g.DAY.auto=false;__g.setHour(10)");ev(J);ev("T(6)")
+    for rm in('mall','corn'):
+        ev("k=>{const G=__g;G.enter(k)}",rm);g.wait_for_function(f"__g.INS&&__g.INS.k==='{rm}'",polling=100);g.wait_for_timeout(800);ev("T(4);__g.rend()")
+        r=ev("""rm=>{const G=__g,o=G.ROOMS[rm].o,out=[],W=[];let N=0,bad=0,bk=0,hid=0;const wr=a=>Math.atan2(Math.sin(a),Math.cos(a));for(const e of G.MES.filter(e=>e.rm===rm))for(const off of[null,0,.8,-.8,1.6,-1.6,3.14]){const yaw=Math.atan2(-e.T[0]*e.k,e.T[1]*e.k);G.P.yaw=yaw+(off||0);G.P.pitch=off===null?0:-.1;G.mallRide(e);let i=0,m=0;while(G.MRD&&i++<260){if(off!==null){G.P.yaw=yaw+off;G.P.pitch=-.1}T(1);if(i%4)continue;const q=meas();N++;if(q[1]>.12)bad++;if(q[0]>.25)bk++;if(!G.hero.m.count)hid++;W.push([Math.max(q[1],q[0]*.8),e.L,e.k,!!e.st,off,+(G.MRD?G.MRD.t:9).toFixed(1)])}T(4)}W.sort((a,b)=>b[0]-a[0]);return {N,'سطح ملاصق للكاميرا':(100*bad/N).toFixed(1)+'%','ظهر سقف أو جدار':(100*bk/N).toFixed(1)+'%','اختفت الشخصية':(100*hid/N).toFixed(1)+'%',w:W.slice(0,5).map(w=>w.join(' '))}}""",rm);print(rm,r,flush=True)
+        for n,(k,t) in enumerate(((1,-2.5),(1,2.5),(-1,2.5),(-1,-2.5))):
+            for st in((0,1) if rm=='corn' else (0,)):
+                ev("""([rm,k,t,st])=>{const G=__g,e=G.MES.find(e=>e.rm===rm&&e.k===k&&!!e.st===!!st);G.P.yaw=Math.atan2(-e.T[0]*k,e.T[1]*k)+.5;G.P.pitch=0;G.mallRide(e);let i=0;while(G.MRD&&(k>0?G.MRD.t<t:G.MRD.t>t)&&i++<300)T(1);G.POST_.cut();for(let i=0;i<3;i++)G.rend()}""",[rm,k,t,st]);open(O+f'{rm}_{"st" if st else "es"}_{n}.jpg','wb').write(base64.b64decode(ev("(__g.rend(),__g.renderer.domElement.toDataURL('image/jpeg',.9))").split(',')[1]));ev("()=>{let i=0;while(__g.MRD&&i++<300)T(1)}")
+        ev("()=>{const G=__g;G.exitRoom()}");g.wait_for_function("!__g.INS",polling=100);g.wait_for_timeout(700);ev("T(4)")
+    b.close()
+print('أخطاء:',len(E) or 'لا شيء')
