@@ -34,9 +34,9 @@ def broad(seed,k,H,rx,rz,cz,ncard,size,far=False,bark=(.36,.29,.22),tint=(1,1,1)
     random.seed(seed);T,L=G(),G();cen=Vector((0,0,cz));fork=cz-rz*.62
     p=[Vector((0,0,-.05)),Vector((0,0,.25)),Vector((random.uniform(-.1,.1),random.uniform(-.1,.1),fork*.55)),Vector((random.uniform(-.16,.16),random.uniform(-.16,.16),fork))];T.tube(p,[tr*1.75,tr*1.15,tr*.95,tr*.85],5 if far else 9,bark);tips=[]
     for i in range(limb):
-        a=i*2*math.pi/limb+random.uniform(-.3,.3);e=Vector((math.cos(a)*rx*.62,math.sin(a)*rx*.62,cz+random.uniform(-.2,.35)*rz));m=(p[-1]+e)/2+Vector((0,0,-.12*rz));T.tube([p[-1]+Vector((0,0,-.12)),m,e],[tr*.62,tr*.42,tr*.2],4 if far else 6,bark);tips.append(e)
+        a=i*2*math.pi/limb+random.uniform(-.3,.3);e=Vector((math.cos(a)*rx*(.62 if far else .46),math.sin(a)*rx*(.62 if far else .46),cz+random.uniform(-.2,.30)*rz));m=(p[-1]+e)/2+Vector((0,0,-.12*rz));T.tube([p[-1]+Vector((0,0,-.12)),m,e],[tr*.62,tr*.42,tr*.2],4 if far else 6,bark if far else tuple(x*.62 for x in bark));tips.append(e)
         if not far:
-            for j in range(3):q=m+(e-m)*random.uniform(.2,.9);d=Vector((math.cos(a+random.uniform(-1.1,1.1))*rx*.5,math.sin(a+random.uniform(-1.1,1.1))*rx*.5,random.uniform(.1,.75)*rz));T.tube([q,q+d*.5+Vector((0,0,.05)),q+d],[tr*.26,tr*.17,tr*.07],4,bark)
+            for j in range(3):q=m+(e-m)*random.uniform(.1,.6);d=Vector((math.cos(a+random.uniform(-1.1,1.1))*rx*.22,math.sin(a+random.uniform(-1.1,1.1))*rx*.22,random.uniform(.05,.30)*rz));T.tube([q,q+d*.5+Vector((0,0,.05)),q+d],[tr*.26,tr*.17,tr*.07],4,tuple(x*.45 for x in bark))
     if far:
         for i in range(ncard):
             z=1-2*(i+.5)/ncard;z=z*.92+.08;r=math.sqrt(max(0,1-z*z));a=i*2.39996+random.uniform(-.2,.2);v=Vector((r*math.cos(a),r*math.sin(a),z))
@@ -48,7 +48,7 @@ def broad(seed,k,H,rx,rz,cz,ncard,size,far=False,bark=(.36,.29,.22),tint=(1,1,1)
     for c in range(nc):
         z=(1-2*(c+.5)/nc)*.94+.06;r=math.sqrt(max(0,1-z*z));a=c*2.39996+random.uniform(-.25,.25);q=random.uniform(.66,.90) if c%4 else random.uniform(.20,.50)
         cc_=cen+Vector((r*math.cos(a)*rx*q,r*math.sin(a)*rx*q,z*rz*q));cr=rx*random.uniform(.30,.42)
-        T.tube([p[-1]+(cc_-p[-1])*.35+Vector((0,0,-.15)),p[-1]+(cc_-p[-1])*.7+Vector((0,0,-.08)),cc_],[tr*.16,tr*.11,tr*.05],4,bark)
+        T.tube([p[-1]+(cc_-p[-1])*.35+Vector((0,0,-.15)),p[-1]+(cc_-p[-1])*.7+Vector((0,0,-.08)),cc_],[tr*.16,tr*.11,tr*.05],4,tuple(x*.4 for x in bark))
         for i in range(per):
             w=1-2*(i+.5)/per;h=math.sqrt(1-w*w);b=i*2.39996+random.uniform(-.3,.3);v=Vector((h*math.cos(b),h*math.sin(b),w*.8+.12));o=cc_+v*cr*random.uniform(.45,.95)
             up=(v+(cc_-cen).normalized()*.35+Vector((random.uniform(-.5,.5),random.uniform(-.5,.5),random.uniform(-.5,.45))));s=size*random.uniform(.75,1.25)
