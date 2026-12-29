@@ -204,13 +204,13 @@ def rail(m,p,q_,z):
     p,q_=Vector(p),Vector(q_);L=(q_-p).length;u=(q_-p)/L;q=Pl(m,(p.x,p.y,0),(u.x,u.y),(u.y,-u.x));n=max(1,round(L/1.3))
     for i in range(n+1):x=min(max(i*L/n,.03),L-.03);q.bar(x,z,x,z+1.0,.05,.05,'metal','#6b3a2a')
     for k in range(6):q.bar(0,z+.18+k*.16,L,z+.18+k*.16,.028,.03,'metal','#6b3a2a')
-def word(m,q,txt,uc,zc,W,H,d=.16,c='#33383a'):
-    """كلمة بحروف مجسمة بارزة من خط Aref Ruqaa (رخصة OFL)"""
+def word(m,q,txt,uc,zc,W,H,d=.16,c='#33383a',font=None,mat='metal',g=(0,0,0),tol=4):
+    """كلمة بحروف مجسمة بارزة، والخط الأساسي Aref Ruqaa (رخصة OFL)"""
     import uharfbuzz as hb,mapbox_earcut as ec
     from fontTools.ttLib import TTFont
     from fontTools.pens.recordingPen import DecomposingRecordingPen
     from shapely.geometry import Polygon;from shapely.ops import unary_union
-    F=os.environ.get('RUQAA','/tmp/f/package/files/aref-ruqaa-arabic-700-normal.woff2');t=TTFont(F);t.flavor=None;t.save('/tmp/ruqaa.ttf');t=TTFont('/tmp/ruqaa.ttf');gs=t.getGlyphSet();od=t.getGlyphOrder()
+    F=font or os.environ.get('RUQAA','/tmp/f/package/files/aref-ruqaa-arabic-700-normal.woff2');t=TTFont(F);t.flavor=None;t.save('/tmp/ruqaa.ttf');t=TTFont('/tmp/ruqaa.ttf');gs=t.getGlyphSet();od=t.getGlyphOrder()
     f=hb.Font(hb.Face(open('/tmp/ruqaa.ttf','rb').read()));b_=hb.Buffer();b_.add_str(txt);b_.guess_segment_properties();hb.shape(f,b_);x=0;G=[]
     for i,p in zip(b_.glyph_infos,b_.glyph_positions):
         pen=DecomposingRecordingPen(gs);gs[od[i.codepoint]].draw(pen);cs=[];cu=[]
@@ -227,14 +227,14 @@ def word(m,q,txt,uc,zc,W,H,d=.16,c='#33383a'):
         for c_ in sorted(cs,key=lambda c_:-abs(Polygon(c_).area)):P_=Polygon([(x+p.x_offset+a,p.y_offset+b) for a,b in c_]).buffer(0);sg=P_ if sg is None else sg.symmetric_difference(P_)
         if sg is not None:G.append(sg)
         x+=p.x_advance
-    S=unary_union(G).buffer(.5).simplify(4);x0,y0,x1,y1=S.bounds;k=W/(x1-x0);h=H/(y1-y0);X=lambda p:(uc+(p[0]-(x0+x1)/2)*k,zc+(p[1]-(y0+y1)/2)*h)
+    S=unary_union(G).buffer(.5).simplify(tol);x0,y0,x1,y1=S.bounds;k=W/(x1-x0);h=H/(y1-y0);X=lambda p:(uc+(p[0]-(x0+x1)/2)*k,zc+(p[1]-(y0+y1)/2)*h)
     for pg in(S.geoms if hasattr(S,'geoms') else [S]):
         rs=[list(pg.exterior.coords)[:-1]]+[list(h.coords)[:-1] for h in pg.interiors];pts=[p for r in rs for p in r];tr=ec.triangulate_float64(np.array(pts,'f8'),np.cumsum([len(r) for r in rs]).astype('u4')).reshape(-1,3)
         for t3 in tr:
-            a=[X(pts[i]) for i in t3];ar=(a[1][0]-a[0][0])*(a[2][1]-a[0][1])-(a[2][0]-a[0][0])*(a[1][1]-a[0][1]);a=a if ar>0 else a[::-1];m.poly([q.P(*p,d) for p in a],'metal',c)
+            a=[X(pts[i]) for i in t3];ar=(a[1][0]-a[0][0])*(a[2][1]-a[0][1])-(a[2][0]-a[0][0])*(a[1][1]-a[0][1]);a=a if ar>0 else a[::-1];m.poly([q.P(*p,d) for p in a],mat,c,g)
         for j,r in enumerate(rs):
             ar=sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(r,r[1:]+r[:1]));r=r if (ar>0)==(j==0) else r[::-1]
-            for a,b in zip(r,r[1:]+r[:1]):a,b=X(a),X(b);m.poly([q.P(*a,0),q.P(*b,0),q.P(*b,d),q.P(*a,d)],'metal',c)
+            for a,b in zip(r,r[1:]+r[:1]):a,b=X(a),X(b);m.poly([q.P(*a,0),q.P(*b,0),q.P(*b,d),q.P(*a,d)],mat,c)
 def balad():
     m=M();W,S,E_,N=[side(m,k) for k in'WSEN'];bw=(B-V0)/4;bs=A/5;lit=lambda *a:rnd(*a)<.16
     # الواجهة الغربية على شارع الملك عبدالعزيز: من اليسار (الشمال) إلى اليمين (البوابة)

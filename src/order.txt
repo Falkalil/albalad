@@ -54,6 +54,7 @@ buildings/ittihad-museum.js
 buildings/falah-cemeteries.js
 buildings/naghi.js
 buildings/albalad-building.js
+buildings/queen-building.js
 buildings/qazzaz-square.js
 map/furniture.js
 characters/gestures.js
