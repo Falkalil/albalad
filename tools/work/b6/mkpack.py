@@ -47,7 +47,7 @@ J=lambda f:json.load(open(T+f+'.json'))
 def strip(x):return dict({k:v for k,v in x.items() if k!='g'},g=[dict(m=g['m'],w=g['w']) for g in x['g']]) if ismodel(x) else {k:strip(v) for k,v in x.items()}
 if __name__=='__main__':
     shutil.rmtree(D,ignore_errors=True);os.makedirs(D);os.makedirs(D+'s')
-    EARLY_LM=['mods','shafii','mimar','props','front','mast'];LATE_LM=['cafe','souq','qazzaz','mahmal','balad','queen','kiosk','bay','ittihad','museum','gate','juffali','falah','ncb','garage','corniche','era']
+    EARLY_LM=['mods','shafii','mimar','props','front','mast'];LATE_LM=['cafe','souq','qazzaz','mahmal','balad','queen','bugshan','kiosk','bay','ittihad','museum','gate','juffali','falah','ncb','garage','corniche','era']
     EP=['hero','white','old','bare','abaya','red'];LP=['sred','sbare','swhite','sold','scasual','boy','niqab','taupe','work','casual','hood','girl','ihram']
     c=Pk();c.meta=dict(lm={},pp={},stub={})
     for k in EARLY_LM:c.meta['lm'][k]=lm(c,J('lm_'+k if k!='mods' else k))

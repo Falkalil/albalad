@@ -29,6 +29,7 @@ python3 tools/work/lm/nasif_in.py nasif1 && python3 tools/pack.py lm_nasif   # �
 python3 tools/work/lm/mall.py && python3 tools/pack.py lm_mall   # المحمل من الداخل (10 دقائق)، والحركة في buildings/mall-inside.js. الدور العلوي RF=3 فأكثر
 (cd tools/work/lm && python3 balad.py 32) && python3 tools/pack.py lm_balad   # عمارة البلد (10 ثوانٍ)، والموضع ومسح شجر ممر المشاة في buildings/albalad-building.js. الخط من @fontsource/aref-ruqaa في /tmp/f أو RUQAA=ملف الخط
 (cd tools/work/lm && python3 queen.py 32 && python3 queen_in.py) && python3 tools/pack.py lm_queen lm_qin   # عمارة الملكة: الواجهة والدور الأرضي ومقهى دارة القهوة (دقيقتان). البابان ROOMS.queen.es في buildings/queen-building.js، والخط @fontsource/lalezar في /tmp/f/lz
+(cd tools/work/lm && python3 bugshan.py) && node tools/work/npm/lodlm.mjs && python3 tools/pack.py lm_bugshan   # عمارة بقشان على برحة قزاز، والموضع في buildings/bugshan-building.js. الخط من @fontsource/archivo-black في /tmp/f/ab، وmeshoptimizer في /tmp/npmx. جزء قزاز الملاصق في qazzaz.py
 python3 tools/work/lm/corn_in.py && python3 tools/pack.py lm_corn   # مركز الكورنيش من الداخل
 python3 tools/test/extra/inside.py out   # يمر بكل الأبواب والسلالم الداخلية ويمشي ويصوّر
 python3 tools/test/extra/ride_cam.py out   # كاميرا السلالم داخل المركزين: هل يسدّها سقف أو عمود؟
