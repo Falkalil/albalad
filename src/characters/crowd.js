@@ -37,11 +37,16 @@ function stepPeople(dt,t){
   chDraw(dt,t);zamDraw(dt,t);queenStep(dt);mallStep(dt,t);cafeStep(dt,t);stepCats(dt,t);for(const k in CREW){const c=CREW[k];c.split?c.split(c.n):c.m.count=c.n;c.m.instanceMatrix.needsUpdate=true;c.an.needsUpdate=c.pi.needsUpdate=true;if(c.gs)c.gs.needsUpdate=true}kioskStep(t);
   // شخصية اللاعب
   // طور الخطوة مربوط بالمسافة الفعلية حتى لا تنزلق القدم
-  const mv=clamp(V.sp/.9,0,1),rn=clamp((V.sp-2.3)/1.5,0,1);HA.w+=(mv-HA.w)*Math.min(1,dt*7);HA.r+=(rn-HA.r)*Math.min(1,dt*5);const stl=hero.stride*(1+clamp((V.sp-1.45)/1.45,-.25,.09))*(1-HA.r)+hero.rstride*1.09*HA.r;HA.ph=(HA.ph+V.sp*dt/stl)%1;HA.id=((HA.id||0)+dt/hero.Ti)%1;let dy=0;
+  const mv=clamp(V.sp/.9,0,1),rn=clamp((V.sp-2.3)/1.5,0,1);HA.w+=(mv-HA.w)*Math.min(1,dt*7);HA.r+=(rn-HA.r)*Math.min(1,dt*5);const stl=hero.stride*(1+clamp((V.sp-1.45)/1.45,-.25,.09))*(1-HA.r)+hero.rstride*1.09*HA.r;HA.ph=(HA.ph+V.sp*dt/stl)%1;
+  // مدّ الساقين بقدر الفرق بين طول الخطوة المطلوب والمسجل، فتبقى القدم ثابتة على الأرض
+  hero.sw.value=stl/(hero.stride*(1-HA.r)+hero.rstride*HA.r)-1;
+  // ميل خفيف للأمام عند الانطلاق وللخلف عند التوقف
+  {const ac=REDUCED||sc||car||DRN||!playing||dt<=0?0:(V.sp-(HA.v0===undefined?V.sp:HA.v0))/dt;HA.v0=V.sp;HA.lp=(HA.lp||0)+(clamp(ac*.012,-.05,.07)-(HA.lp||0))*Math.min(1,dt*5)}
+  HA.id=((HA.id||0)+dt/hero.Ti)%1;let dy=0;
   if(V.sp>.25){const ta=Math.atan2(V.x,-V.y);dy=Math.atan2(Math.sin(ta-HA.yaw),Math.cos(ta-HA.yaw));HA.yaw+=dy*Math.min(1,dt*(6.5-HA.r*1.5))}
   if(sc){HA.w+=(0-HA.w)*Math.min(1,dt*10);HA.r=0}HA.rd=DRN?.999:(HA.rd||0)+((sc?1:0)-(HA.rd||0))*Math.min(1,dt*9);if(HA.rd<.01)HA.rd=0;drawScooter();
   HA.ln=(HA.ln||0)+(clamp(-dy*.35,-.16,.16)*(.35+HA.r*.65)*mv-(HA.ln||0))*Math.min(1,dt*6);
-  {const h=DRN&&DRN.h;h?O.position.set(h.x,h.z,-h.y):O.position.set(P.x,RZ+.168*HA.rd,-P.y);if(h)HA.yaw=(DRN.gy===undefined?h.yaw:DRN.gy)+PI}O.rotation.set(0,HA.yaw,sc?-sc.ln:HA.ln,'YXZ');O.scale.setScalar(1);O.updateMatrix();O.rotation.order='XYZ';hero.m.setMatrixAt(0,O.matrix);hero.an.setXYZW(0,HA.ph,HA.w,HA.rd>0?2+Math.min(.999,HA.rd):HA.r,HA.id);hero.head(HA.ph,HA.w,HA.r,HA.id,O.matrix);heroGes(dt,t);const vis=!car&&third&&camSee();hero.m.count=vis?1:0;if(hero.rg)hero.rg.visible=vis;hero.m.instanceMatrix.needsUpdate=hero.an.needsUpdate=true;
+  {const h=DRN&&DRN.h;h?O.position.set(h.x,h.z,-h.y):O.position.set(P.x,RZ+.168*HA.rd,-P.y);if(h)HA.yaw=(DRN.gy===undefined?h.yaw:DRN.gy)+PI}O.rotation.set(sc||DRN?0:HA.lp,HA.yaw,sc?-sc.ln:HA.ln,'YXZ');O.scale.setScalar(1);O.updateMatrix();O.rotation.order='XYZ';hero.m.setMatrixAt(0,O.matrix);hero.an.setXYZW(0,HA.ph,HA.w,HA.rd>0?2+Math.min(.999,HA.rd):HA.r,HA.id);hero.head(HA.ph,HA.w,HA.r,HA.id,O.matrix);heroGes(dt,t);const vis=!car&&third&&camSee();hero.m.count=vis?1:0;if(hero.rg)hero.rg.visible=vis;hero.m.instanceMatrix.needsUpdate=hero.an.needsUpdate=true;
   bs.forEach((b,i)=>{if(Math.hypot(b.x-P.x,b.y-P.y)<3.2&&b.f<=0&&V.sp>.5)b.f=1;if(b.f>0){b.f-=dt*.13;const h=Math.sin(Math.min(1,1-b.f)*PI);b.z=h*7;b.a+=dt*1.7;b.x=b.hx+Math.cos(b.a+i)*h*9;b.y=b.hy+Math.sin(b.a+i)*h*9;if(b.f<=0){b.z=0;b.x=b.hx;b.y=b.hy}}O.position.set(b.x,b.z+.09,-b.y);O.rotation.set(b.z?0:Math.max(0,Math.sin(t*3+i*2))*.5,-b.a-i,b.z?Math.sin(t*26+i)*.5:0);O.scale.set(b.z?1.9:1,1,1);O.updateMatrix();birds.setMatrixAt(i,O.matrix)});birds.instanceMatrix.needsUpdate=true;
 }
 

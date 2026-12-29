@@ -1756,8 +1756,8 @@ function person(k,cap,sep=false){const d=PPL[k],CI=d.ci,nw=CI[0][0],ni=CI[1][0],
     for(let i=0;i<v;i++){const r=rep[i];nt[(f*v+i)*4+3]=i>=vs?215:clamp(200-A[r]/(K[r]||1)*430,60,255)}}
   const tp=new T.DataTexture(pt,W,H,T.RGBAFormat,T.FloatType),tn=new T.DataTexture(nt,W,H,T.RGBAFormat);tp.needsUpdate=tn.needsUpdate=true;
   const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(v*3),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(v*3),3));g.setAttribute('uv',new T.BufferAttribute(uv,2,true));g.setIndex(new T.BufferAttribute(ix,1));const an=new T.InstancedBufferAttribute(new Float32Array(cap*4),4);an.setUsage(T.DynamicDrawUsage);g.setAttribute('anim',an);const pi=new T.InstancedBufferAttribute(new Float32Array(cap),1);pi.setUsage(T.DynamicDrawUsage);g.setAttribute('pid',pi);const gs=gesAttr(g,v,cap),GU={k:{value:1},p:{value:new T.Vector3(0,1.5,0)}};{const o={k:k.replace(/^s(?=red|white|bare|old|casual)/,m=>'-'),g,U:GU};GSB.push(o);gesBind(o)}
-  const kt=k.replace(/^s(?=red|white|bare|old|casual)/,'');const map=itex('p_'+kt,true,false);map.flipY=false;const patch=sh=>{gesUni(sh,GU);sh.uniforms.tp={value:tp};sh.uniforms.tn={value:tn};sh.uniforms.uP={value:new T.Vector4(nw,ni,nr,v)};sh.uniforms.uN={value:/girl|taupe/.test(k)?2:d.h*.832};sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
-varying float vAO;varying float vId;varying vec3 vPS;varying vec3 vPP;uniform highp sampler2D tp;uniform highp sampler2D tn;attribute vec4 anim;attribute float pid;uniform vec4 uP;
+  const kt=k.replace(/^s(?=red|white|bare|old|casual)/,'');const map=itex('p_'+kt,true,false);map.flipY=false;const SW={value:0};const patch=sh=>{gesUni(sh,GU);sh.uniforms.uSW=SW;sh.uniforms.tp={value:tp};sh.uniforms.tn={value:tn};sh.uniforms.uP={value:new T.Vector4(nw,ni,nr,v)};sh.uniforms.uN={value:/girl|taupe/.test(k)?2:d.h*.832};sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
+varying float vAO;varying float vId;varying vec3 vPS;varying vec3 vPP;uniform highp sampler2D tp;uniform highp sampler2D tn;attribute vec4 anim;attribute float pid;uniform vec4 uP;uniform float uSW;
 ivec2 ad(int f){int i=f*int(uP.w)+gl_VertexID;return ivec2(i%1024,i/1024);}
 int fr(float o,float n,float p,float d){return int(o)+int(mod(floor(p*n+d),n));}
 vec3 sP(float o,float n,float p){return mix(texelFetch(tp,ad(fr(o,n,p,0.)),0).xyz,texelFetch(tp,ad(fr(o,n,p,1.)),0).xyz,fract(p*n));}
@@ -1777,6 +1777,7 @@ vPS=transformed;
 #else
 gInit();
 #endif
+transformed.z*=1.+uSW*(1.-clamp((transformed.y-.12)/${(d.h*.53-.12).toFixed(3)},0.,1.));
 transformed=gPos(transformed,pid);`)};
   const nm=itex('p_'+kt+'_n',false,false);nm.flipY=false;const mat=new T.MeshStandardMaterial({map,normalMap:nm,normalScale:new T.Vector2(1.1,1.1),color:new T.Color(.95,.94,.92),roughness:1,envMapIntensity:.55,alphaTest:.45,side:T.DoubleSide});
   mat.onBeforeCompile=sh=>{patch(sh);sh.uniforms.dCloth=DU.dCloth||(DU.dCloth={value:itex('dCloth',false)});sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vAO;varying float vId;varying vec3 vPS;uniform sampler2D dCloth;uniform float uN;float skM,clM;float hs(float n){return fract(sin(n*12.9898)*43758.5453);}').replace('#include <map_fragment>',`#include <map_fragment>
@@ -1798,7 +1799,7 @@ float dy=step(.5,pI)*clM*(1.-wh)*smoothstep(.05,.10,mx)*${/casual|work|boy|girl|
   let L_=null;if(!sep&&cap>1&&d.lidx&&k!=='vend'){const li=new T.BufferAttribute(new Uint16Array(b64(d.lidx)),1);L_=[0,1].map(q=>{const G=new T.BufferGeometry();for(const a of['position','normal','uv','bi','bw'])G.setAttribute(a,g.attributes[a]);const GA=new T.InstancedBufferAttribute(new Float32Array(cap*4),4);GA.setUsage(T.DynamicDrawUsage);G.setAttribute('gs',GA);G.setIndex(li);const A=new T.InstancedBufferAttribute(new Float32Array(cap*4),4),I_=new T.InstancedBufferAttribute(new Float32Array(cap),1);A.setUsage(T.DynamicDrawUsage);I_.setUsage(T.DynamicDrawUsage);G.setAttribute('anim',A);G.setAttribute('pid',I_);const M=new T.InstancedMesh(G,mat,cap);M.customDepthMaterial=dm;M.castShadow=true;if(q)M.onBeforeRender=()=>{M.count=0};M.receiveShadow=true;M.frustumCulled=false;M.count=0;scene.add(M);return {m:M,A,I:I_,GA}})}
   // القريب يبقى كاملًا، والبعيد ينتقل إلى النسخة المبسطة
   const split=n=>{if(!L_){m.count=n;return}m.castShadow=false;const M=m.instanceMatrix.array,R=(LITE?2.5:MOB?6.5:11)*(FK<1?.8:1),R2=R*R,x=cam.position.x,z=cam.position.z;let k=0;const c=[0,0],pr=[];for(let i=0;i<n;i++){const dx=M[i*16+12]-x,dz=M[i*16+14]-z,q=dx*dx+dz*dz;if(q<R2){pr.push(i);const l=L_[1],t=c[1]++;for(let e=0;e<16;e++)l.m.instanceMatrix.array[t*16+e]=M[i*16+e];for(let e=0;e<4;e++){l.A.array[t*4+e]=an.array[i*4+e];l.GA.array[t*4+e]=gs.array[i*4+e]}l.I.array[t]=pi.array[i];if(k!==i){M.copyWithin(k*16,i*16,i*16+16);an.array.copyWithin(k*4,i*4,i*4+4);gs.array.copyWithin(k*4,i*4,i*4+4);pi.array[k]=pi.array[i]}k++}else{const j=0,l=L_[0],t=c[j]++;for(let e=0;e<16;e++)l.m.instanceMatrix.array[t*16+e]=M[i*16+e];for(let e=0;e<4;e++){l.A.array[t*4+e]=an.array[i*4+e];l.GA.array[t*4+e]=gs.array[i*4+e]}l.I.array[t]=pi.array[i]}}m.count=k;for(let j=0;j<2;j++){const l=L_[j];l.m.count=c[j];l.m.visible=c[j]>0;if(c[j]){l.m.instanceMatrix.needsUpdate=l.A.needsUpdate=l.I.needsUpdate=l.GA.needsUpdate=true}}};
-  return {split,hand:d.hand,m,an,pi,gs,rg,head,stride:d.stride,Ti:CI[1][1],rstride:CI[2]?CI[2][2]:0,h:d.h}}
+  return {split,sw:SW,hand:d.hand,m,an,pi,gs,rg,head,stride:d.stride,Ti:CI[1][1],rstride:CI[2]?CI[2][2]:0,h:d.h}}
 const TM=[],HLU={value:0},CBU={t:{value:null},p:{value:new T.Vector3()},k:{value:0}};
 const CTY=['sedan','suv','pickup','van','hatch','classic'],CDIM={sedan:[2.45,.98],suv:[2.5,1.02],pickup:[2.67,1.0],van:[2.47,.95],hatch:[2.0,.92],classic:[2.4,.93]};
 let CSH,CPL;function buildTraffic(CARS){const FR=`
@@ -1930,11 +1931,16 @@ function stepPeople(dt,t){
   chDraw(dt,t);zamDraw(dt,t);queenStep(dt);mallStep(dt,t);cafeStep(dt,t);stepCats(dt,t);for(const k in CREW){const c=CREW[k];c.split?c.split(c.n):c.m.count=c.n;c.m.instanceMatrix.needsUpdate=true;c.an.needsUpdate=c.pi.needsUpdate=true;if(c.gs)c.gs.needsUpdate=true}kioskStep(t);
   // شخصية اللاعب
   // طور الخطوة مربوط بالمسافة الفعلية حتى لا تنزلق القدم
-  const mv=clamp(V.sp/.9,0,1),rn=clamp((V.sp-2.3)/1.5,0,1);HA.w+=(mv-HA.w)*Math.min(1,dt*7);HA.r+=(rn-HA.r)*Math.min(1,dt*5);const stl=hero.stride*(1+clamp((V.sp-1.45)/1.45,-.25,.09))*(1-HA.r)+hero.rstride*1.09*HA.r;HA.ph=(HA.ph+V.sp*dt/stl)%1;HA.id=((HA.id||0)+dt/hero.Ti)%1;let dy=0;
+  const mv=clamp(V.sp/.9,0,1),rn=clamp((V.sp-2.3)/1.5,0,1);HA.w+=(mv-HA.w)*Math.min(1,dt*7);HA.r+=(rn-HA.r)*Math.min(1,dt*5);const stl=hero.stride*(1+clamp((V.sp-1.45)/1.45,-.25,.09))*(1-HA.r)+hero.rstride*1.09*HA.r;HA.ph=(HA.ph+V.sp*dt/stl)%1;
+  // مدّ الساقين بقدر الفرق بين طول الخطوة المطلوب والمسجل، فتبقى القدم ثابتة على الأرض
+  hero.sw.value=stl/(hero.stride*(1-HA.r)+hero.rstride*HA.r)-1;
+  // ميل خفيف للأمام عند الانطلاق وللخلف عند التوقف
+  {const ac=REDUCED||sc||car||DRN||!playing||dt<=0?0:(V.sp-(HA.v0===undefined?V.sp:HA.v0))/dt;HA.v0=V.sp;HA.lp=(HA.lp||0)+(clamp(ac*.012,-.05,.07)-(HA.lp||0))*Math.min(1,dt*5)}
+  HA.id=((HA.id||0)+dt/hero.Ti)%1;let dy=0;
   if(V.sp>.25){const ta=Math.atan2(V.x,-V.y);dy=Math.atan2(Math.sin(ta-HA.yaw),Math.cos(ta-HA.yaw));HA.yaw+=dy*Math.min(1,dt*(6.5-HA.r*1.5))}
   if(sc){HA.w+=(0-HA.w)*Math.min(1,dt*10);HA.r=0}HA.rd=DRN?.999:(HA.rd||0)+((sc?1:0)-(HA.rd||0))*Math.min(1,dt*9);if(HA.rd<.01)HA.rd=0;drawScooter();
   HA.ln=(HA.ln||0)+(clamp(-dy*.35,-.16,.16)*(.35+HA.r*.65)*mv-(HA.ln||0))*Math.min(1,dt*6);
-  {const h=DRN&&DRN.h;h?O.position.set(h.x,h.z,-h.y):O.position.set(P.x,RZ+.168*HA.rd,-P.y);if(h)HA.yaw=(DRN.gy===undefined?h.yaw:DRN.gy)+PI}O.rotation.set(0,HA.yaw,sc?-sc.ln:HA.ln,'YXZ');O.scale.setScalar(1);O.updateMatrix();O.rotation.order='XYZ';hero.m.setMatrixAt(0,O.matrix);hero.an.setXYZW(0,HA.ph,HA.w,HA.rd>0?2+Math.min(.999,HA.rd):HA.r,HA.id);hero.head(HA.ph,HA.w,HA.r,HA.id,O.matrix);heroGes(dt,t);const vis=!car&&third&&camSee();hero.m.count=vis?1:0;if(hero.rg)hero.rg.visible=vis;hero.m.instanceMatrix.needsUpdate=hero.an.needsUpdate=true;
+  {const h=DRN&&DRN.h;h?O.position.set(h.x,h.z,-h.y):O.position.set(P.x,RZ+.168*HA.rd,-P.y);if(h)HA.yaw=(DRN.gy===undefined?h.yaw:DRN.gy)+PI}O.rotation.set(sc||DRN?0:HA.lp,HA.yaw,sc?-sc.ln:HA.ln,'YXZ');O.scale.setScalar(1);O.updateMatrix();O.rotation.order='XYZ';hero.m.setMatrixAt(0,O.matrix);hero.an.setXYZW(0,HA.ph,HA.w,HA.rd>0?2+Math.min(.999,HA.rd):HA.r,HA.id);hero.head(HA.ph,HA.w,HA.r,HA.id,O.matrix);heroGes(dt,t);const vis=!car&&third&&camSee();hero.m.count=vis?1:0;if(hero.rg)hero.rg.visible=vis;hero.m.instanceMatrix.needsUpdate=hero.an.needsUpdate=true;
   bs.forEach((b,i)=>{if(Math.hypot(b.x-P.x,b.y-P.y)<3.2&&b.f<=0&&V.sp>.5)b.f=1;if(b.f>0){b.f-=dt*.13;const h=Math.sin(Math.min(1,1-b.f)*PI);b.z=h*7;b.a+=dt*1.7;b.x=b.hx+Math.cos(b.a+i)*h*9;b.y=b.hy+Math.sin(b.a+i)*h*9;if(b.f<=0){b.z=0;b.x=b.hx;b.y=b.hy}}O.position.set(b.x,b.z+.09,-b.y);O.rotation.set(b.z?0:Math.max(0,Math.sin(t*3+i*2))*.5,-b.a-i,b.z?Math.sin(t*26+i)*.5:0);O.scale.set(b.z?1.9:1,1,1);O.updateMatrix();birds.setMatrixAt(i,O.matrix)});birds.instanceMatrix.needsUpdate=true;
 }
 
