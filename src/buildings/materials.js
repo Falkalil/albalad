@@ -43,7 +43,7 @@ float mx=max(dc.r,max(dc.g,dc.b)),mn=min(dc.r,min(dc.g,dc.b)),st=(mx-mn)/max(mx,
 #ifdef USE_MAP
 wd*=1.-smoothstep(.17,.27,mx);
 #endif
-sn=smoothstep(.20,.36,st)*(1.-wd);
+sn=smoothstep(.20,.36,st)*(1.-wd)*(1.-smoothstep(.58,.74,st));
 #ifndef USE_MAP
 sn=0.;
 #endif

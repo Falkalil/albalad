@@ -30,32 +30,31 @@ def card(g,o,up,w,h,k,cen,rx,rz,shade=1,tint=(1,1,1),flip=False):
     us=[(u0+e,v0+e),(u0+.5-e,v0+e),(u0+.5-e,v0+.5-e),(u0+e,v0+.5-e)]
     if random.random()<.5:us=[us[1],us[0],us[3],us[2]]
     P=[a,b,c,d];g.quad(P,[nn(p) for p in P],us,[cc(p) for p in P])
-def broad(seed,k,H,rx,rz,cz,ncard,size,far=False,bark=(.36,.29,.22),tint=(1,1,1),limb=5,tr=.17):
-    random.seed(seed);T,L=G(),G();cen=Vector((0,0,cz));fork=cz-rz*.62
-    p=[Vector((0,0,-.05)),Vector((0,0,.25)),Vector((random.uniform(-.1,.1),random.uniform(-.1,.1),fork*.55)),Vector((random.uniform(-.16,.16),random.uniform(-.16,.16),fork))];T.tube(p,[tr*1.75,tr*1.15,tr*.95,tr*.85],5 if far else 9,bark);tips=[]
-    for i in range(limb):
-        a=i*2*math.pi/limb+random.uniform(-.3,.3);e=Vector((math.cos(a)*rx*(.62 if far else .46),math.sin(a)*rx*(.62 if far else .46),cz+random.uniform(-.2,.30)*rz));m=(p[-1]+e)/2+Vector((0,0,-.12*rz));T.tube([p[-1]+Vector((0,0,-.12)),m,e],[tr*.62,tr*.42,tr*.2],4 if far else 6,bark if far else tuple(x*.62 for x in bark));tips.append(e)
-        if not far:
-            for j in range(3):q=m+(e-m)*random.uniform(.1,.6);d=Vector((math.cos(a+random.uniform(-1.1,1.1))*rx*.22,math.sin(a+random.uniform(-1.1,1.1))*rx*.22,random.uniform(.05,.30)*rz));T.tube([q,q+d*.5+Vector((0,0,.05)),q+d],[tr*.26,tr*.17,tr*.07],4,tuple(x*.45 for x in bark))
-    if far:
-        for i in range(ncard):
-            z=1-2*(i+.5)/ncard;z=z*.92+.08;r=math.sqrt(max(0,1-z*z));a=i*2.39996+random.uniform(-.2,.2);v=Vector((r*math.cos(a),r*math.sin(a),z))
-            q=random.uniform(.52,.86) if i%4 else random.uniform(.15,.5);lump=1+.13*math.sin(3*a+seed)+.10*math.sin(5*z*3+a*2)
-            o=cen+Vector((v.x*rx*q*lump,v.y*rx*q*lump,v.z*rz*q*lump));up=(v+Vector((random.uniform(-.55,.55),random.uniform(-.55,.55),random.uniform(-.25,.6))));s=size*random.uniform(.8,1.2);card(L,o-up.normalized()*s*.35,up,s,s,k,cen,rx,rz,random.uniform(.86,1.1)*(.80 if far else 1),tint)
-        return T,L
-    # القريب: عناقيد أوراق صغيرة على أطراف الأغصان، فيظهر التاج كتلًا مضيئة وفجوات بدل كرة واحدة
-    nc=max(14,ncard//22);per=ncard//nc
-    for c in range(nc):
-        z=(1-2*(c+.5)/nc)*.94+.06;r=math.sqrt(max(0,1-z*z));a=c*2.39996+random.uniform(-.25,.25);q=random.uniform(.66,.90) if c%4 else random.uniform(.20,.50)
-        cc_=cen+Vector((r*math.cos(a)*rx*q,r*math.sin(a)*rx*q,z*rz*q));cr=rx*random.uniform(.30,.42)
-        T.tube([p[-1]+(cc_-p[-1])*.35+Vector((0,0,-.15)),p[-1]+(cc_-p[-1])*.7+Vector((0,0,-.08)),cc_],[tr*.16,tr*.11,tr*.05],4,tuple(x*.4 for x in bark))
-        for i in range(per):
-            w=1-2*(i+.5)/per;h=math.sqrt(1-w*w);b=i*2.39996+random.uniform(-.3,.3);v=Vector((h*math.cos(b),h*math.sin(b),w*.8+.12));o=cc_+v*cr*random.uniform(.45,.95)
-            up=(v+(cc_-cen).normalized()*.35+Vector((random.uniform(-.5,.5),random.uniform(-.5,.5),random.uniform(-.5,.45))));s=size*random.uniform(.75,1.25)
-            out=Vector(((o.x-cen.x)/rx,(o.y-cen.y)/rx,(o.z-cen.z)/rz)).length;sh=random.uniform(.86,1.12)*(.62+.38*max(0,min(1,.5+v.z*.6)))/(.30+.70*min(1.1,out)**1.6)*(.45+.55*min(1,out))
-            n0=len(L.P);card(L,o-up.normalized()*s*.35,up,s,s,k,cen,rx,rz,sh,tint)
-            for m in range(n0,len(L.P)):   # ناظم العنقود مع ناظم التاج
-                P_=Vector(L.P[m]);L.N[m]=tuple((Vector(L.N[m])*.55+(P_-cc_).normalized()*.75).normalized())
+def lobes(seed,rx,rz,cz,n):
+    """كتل التاج: عناقيد متفاوتة الحجم بينها فراغات، ونفسها للقريب والبعيد فلا يتبدل الشكل بينهما"""
+    q=random.Random(seed*77+1);L=[]
+    for c in range(n):
+        z=(1-2*(c+.5)/n)*.86+.08+q.uniform(-.08,.08);z=max(-.85,min(.97,z));r=math.sqrt(max(0,1-z*z));a=c*2.39996+q.uniform(-.35,.35);k=q.uniform(.68,.98) if c%5 else q.uniform(.15,.40)
+        L.append((Vector((r*math.cos(a)*rx*k,r*math.sin(a)*rx*k,cz+z*rz*k)),rx*q.uniform(.22,.46),q.uniform(.84,1.14)))
+    return L
+def broad(seed,k,H,rx,rz,cz,ncard,size,far=False,bark=(.36,.29,.22),tint=(1,1,1),limb=5,tr=.17,nl=17):
+    random.seed(seed);T,L=G(),G();cen=Vector((0,0,cz));fork=cz-rz*.62;LB=lobes(seed,rx,rz,cz,nl);r2=random.Random(seed)
+    p=[Vector((0,0,-.05)),Vector((0,0,.25)),Vector((r2.uniform(-.1,.1),r2.uniform(-.1,.1),fork*.55)),Vector((r2.uniform(-.16,.16),r2.uniform(-.16,.16),fork))];T.tube(p,[tr*1.75,tr*1.15,tr*.95,tr*.85],5 if far else 9,bark);top=p[-1]
+    # كل كتلة على غصن يصلها بالجذع، فتُرى الأغصان من الفراغات
+    for i,(c,cr,_) in enumerate(LB):
+        if far and i%3:continue
+        m=top+(c-top)*.5+Vector((0,0,-.10*rz));T.tube([top+Vector((0,0,-.12)),m,c],[tr*.50,tr*.30,tr*.10],3 if far else 5,tuple(x*.36 for x in bark))
+    W=sum(cr*cr for _,cr,_ in LB)
+    for c,cr,lk in LB:
+        n=max(3,round(ncard*cr*cr/W));out=(c-cen);out=Vector((out.x/rx,out.y/rx,out.z/rz))
+        for i in range(n):
+            z=1-2*(i+.5)/n;r=math.sqrt(max(0,1-z*z));a=i*2.39996+random.uniform(-.3,.3);v=Vector((r*math.cos(a),r*math.sin(a),z));o=c+Vector((v.x,v.y,v.z*.78))*cr*(random.uniform(.55,1.02) if i%5 else random.uniform(1.0,1.45))
+            up=(v*.9+out*.5+Vector((random.uniform(-.55,.55),random.uniform(-.55,.55),random.uniform(-.45,.35))));s=size*random.uniform(.75,1.25);n0=len(L.P);card(L,o-up.normalized()*s*.40,up,s,s,k,cen,rx,rz,1,tint)
+            for m in range(n0,len(L.P)):   # الظل من موضع الورقة داخل الكتلة وداخل التاج: الأعلى والخارج مضاء، والأسفل والداخل معتم
+                P_=Vector(L.P[m]);d=(P_-c)/cr;e=Vector(((P_.x-cen.x)/rx,(P_.y-cen.y)/rx,(P_.z-cen.z)/rz));sm=lambda x:max(0,min(1,x))
+                near=min(((P_-c2).length/r2_ for c2,r2_,_ in LB if c2 is not c),default=2)   # تلامس الكتل
+                sh=(.50+.50*sm(.55+d.z*.60))*(.50+.50*sm(d.length)**1.3)*(.62+.38*sm(.35+e.length*.75))*(.78+.22*sm(.6+e.z*.6))*(.72+.28*sm((near-.45)/.65))*lk*random.uniform(.93,1.07)*1.12
+                L.C[m]=tuple(sh*t for t in tint);L.N[m]=tuple((d.normalized()*.55+e*.75+Vector((0,0,.15))+Vector((random.uniform(-.22,.22),random.uniform(-.22,.22),random.uniform(-.22,.22)))).normalized())
     return T,L
 def date(seed,H=6.6,far=False,nf=38,wash=False):
     random.seed(seed);T,L=G(),G();lean=Vector((random.uniform(-.25,.25),random.uniform(-.25,.25),0));P=lambda t:Vector((0,0,H*t))+lean*t*t;R=(lambda t:.17+.10*(1-t)**3) if wash else (lambda t:.235+.10*max(0,1-t*7)+.03*max(0,t*6-5));bk=(.42,.34,.26) if wash else (.36,.27,.19)
@@ -111,10 +110,11 @@ def bed(seed):
 O={}
 def put(n,near,far):
     for k,(T,L) in(('n',near),('f',far)):O[n+k]=dict(l=L.pack(),**({'t':T.pack()} if T else {}))
-put('neem',broad(3,'a',7,3.0,2.5,4.9,640,.98),broad(3,'a',7,3.0,2.5,4.9,92,2.25,True))
-put('neem2',broad(8,'a',7,2.6,2.9,5.2,640,.95,tint=(1.05,1.02,.85)),broad(8,'a',7,2.6,2.9,5.2,90,2.2,True,tint=(1.05,1.02,.85)))
-put('ficus',broad(5,'b',5,1.75,1.65,3.75,480,.74,tr=.12,limb=4,bark=(.40,.35,.29)),broad(5,'b',5,1.75,1.65,3.75,74,1.5,True,tr=.12,limb=4,bark=(.40,.35,.29)))
+def bput(n,seed,k,H,rx,rz,cz,na,sa,nf_,sf,**o):put(n,broad(seed,k,H,rx,rz,cz,na,sa,**o),broad(seed,k,H,rx,rz,cz,nf_,sf,True,**o))
+bput('neem',3,'a',7,3.2,2.5,4.9,980,.82,180,1.5,nl=22)
+bput('neem2',8,'a',7,2.75,2.8,5.2,960,.78,175,1.45,nl=20,tint=(1.05,1.02,.85))
+bput('ficus',5,'b',5,1.8,1.6,3.75,640,.58,125,1.0,tr=.12,bark=(.40,.35,.29),nl=15)
 put('date',date(4),date(4,far=True));put('wash',date(6,9.6,wash=True),date(6,9.6,True,wash=True))
 put('boug',bush(7,'c',.95,1.45,64,.80,(.80,.74,.80)),bush(7,'c',.95,1.45,18,1.35,(.72,.66,.72)));put('shrub',bush(9,'d',.72,.95,40,.72),bush(9,'d',.72,.95,11,1.2));put('hedge',hedge(2),hedge(2))
 put('bedp',bed(0),bed(0));put('bedy',bed(1),bed(1))
-json.dump(O,open('/home/claude/work/b5/t/veg.json','w'),separators=(',',':'));print({k:v['l']['t']+(v['t']['t'] if 't' in v else 0) for k,v in O.items()});import os;print(os.path.getsize('/home/claude/work/b5/t/veg.json')//1024,'KB')
+json.dump(O,open('/home/claude/work/b6/t/veg.json','w'),separators=(',',':'));print({k:v['l']['t']+(v['t']['t'] if 't' in v else 0) for k,v in O.items()});import os;print(os.path.getsize('/home/claude/work/b6/t/veg.json')//1024,'KB')
