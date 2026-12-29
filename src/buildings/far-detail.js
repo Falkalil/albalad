@@ -20,12 +20,15 @@ let FARG=null;function farGeo(){if(FARG)return FARG;
   G.ros=merge([box(-1.28,1.28,.2,3.2,.78,'#ffffff','fsbu'),box(-1.46,1.46,3.18,3.36,1.05,'#ffffff','fstb')]);
   const m=farHide(detail(new T.MeshStandardMaterial({vertexColors:true,roughness:.88,envMapIntensity:.42}),.5,.9),FARU.m),r=farHide(pbr('ros',{roughness:.66,envMapIntensity:.6}),FARU.r);
   return FARG={G,m,r}}
-function farDetail(){const {G,m,r}=farGeo(),C=230,AL={B6:'B1',B3:'B0',B5:'B0'},L=new Map(),q_=EL,O=new T.Object3D(),col=new T.Color(),
+function farDetail(){const {G,m,r}=farGeo(),C=LITE?1e5:230,AL={B6:'B1',B3:'B0',B5:'B0'},L=new Map(),q_=EL,O=new T.Object3D(),col=new T.Color(),
     put=(e,k,x,y,a,sx,s,z,c)=>{const K=e+'|'+k+'|'+Math.floor(x/C)+'|'+Math.floor(y/C);(L.get(K)||L.set(K,[]).get(K)).push([x,y,a,sx,s,z,c])};
   for(const o of FM.cells.values())if(o.l)for(const [n_,x,y,a,s,sx,z,c] of o.l){const n=AL[n_]||n_;
     if(n==='R0')put(o.e,'ros',x-Math.sin(a)*.803,y+Math.cos(a)*.803,a,sx,1,z,[c[0]/.245,c[1]/.125,c[2]/.070]);
     else if(n==='C1'||n==='C4')put(o.e,'mrs',x,y,a,sx*.97,.84,z+.28,[c[0]*.85,c[1]*.75,c[2]*.70]);else if(G[n])put(o.e,n,x,y,a,sx,s,z,c||[1,1,1])}
-  for(const [K,l] of L){const [e,k]=K.split('|'),R=k==='ros'||k==='mrs',M=new T.InstancedMesh(G[R?'ros':k],k==='ros'?r:k==='mrs'?(farDetail.r2=farDetail.r2||farHide(pbr('ros',{roughness:.66,envMapIntensity:.6}),FARU.m)):m,l.length);let X=0,Y=0;
+  for(const [K,l] of L){const [e,k]=K.split('|'),R=k==='ros'||k==='mrs',gE_=G[R?'ros':k],mE_=k==='ros'?r:k==='mrs'?(farDetail.r2=farDetail.r2||farHide(pbr('ros',{roughness:.66,envMapIntensity:.6}),FARU.m)):m;
+    // الوضع الخفيف: نداء رسم واحد لكل نوع، ولا يدخله إلا ما هو قريب وأمام الكاميرا (180 مترًا للرواشين، و110 للبلكونات، و80 لشرفات السطح)
+    if(LITE){EL=+e;igPush(gE_,mE_,l.map(q=>[q[0],q[5],q[1],q[2],q[3],q[4],q[6]]),(o,q,c)=>{o.rotation.y=q[3];o.scale.set(q[4],q[5],1);c.setRGB(...q[6]);return 1},(R?180:k==='T2'?80:110)/.36-16,false);continue}
+    const M=new T.InstancedMesh(gE_,mE_,l.length);let X=0,Y=0;
     l.forEach(([x,y,a,sx,s,z,c],i)=>{O.position.set(x,z,-y);O.rotation.set(0,a,0);O.scale.set(sx,s,1);O.updateMatrix();M.setMatrixAt(i,O.matrix);M.setColorAt(i,col.setRGB(...c));X+=x/l.length;Y+=y/l.length});
     let rad=0;for(const q of l)rad=Math.max(rad,Math.hypot(q[0]-X,q[1]-Y));M.castShadow=false;M.receiveShadow=true;M.frustumCulled=false;M.visible=false;EL=+e;scene.add(M);far.push({m:M,x:X,y:Y,r:(R?430:k==='T2'?260:330)+rad,R:rad+3,e:+e})}
   EL=q_}
