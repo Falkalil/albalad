@@ -27,6 +27,7 @@ python3 tools/work/hum/zaman_people.py && python3 tools/work/lm/zaman.py && pyth
 python3 tools/test/extra/zaman.py out   # صور تفاصيل جدة زمان
 python3 tools/work/lm/nasif_in.py nasif1 && python3 tools/pack.py lm_nasif   # غرف بيت نصيف (nasif وnasif1 وnasif3 وnasif4 وnasif5)، والأبواب بينها FLR_ في buildings/nasif-floors.js
 python3 tools/work/lm/mall.py && python3 tools/pack.py lm_mall   # المحمل من الداخل (10 دقائق)، والحركة في buildings/mall-inside.js. الدور العلوي RF=3 فأكثر
+(cd tools/work/lm && python3 balad.py 32) && python3 tools/pack.py lm_balad   # عمارة البلد (10 ثوانٍ)، والموضع ومسح شجر ممر المشاة في buildings/albalad-building.js. الخط من @fontsource/aref-ruqaa في /tmp/f أو RUQAA=ملف الخط
 python3 tools/work/lm/corn_in.py && python3 tools/pack.py lm_corn   # مركز الكورنيش من الداخل
 python3 tools/test/extra/inside.py out   # يمر بكل الأبواب والسلالم الداخلية ويمشي ويصوّر
 python3 tools/test/extra/ride_cam.py out   # كاميرا السلالم داخل المركزين: هل يسدّها سقف أو عمود؟

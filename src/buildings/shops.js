@@ -11,7 +11,7 @@ function shopRoom(cx,cy,ax,ay,ux,uy,nx,ny,c0,w,old,tone){const b=bin('shop',cx,c
   // عتبة
   q([X(a,.0,.0),X(e,.0,.0),X(e,.0,.16),X(a,.0,.16)],[nx,ny,0],[.6,.6,.8,.8],[.7,.64,.55]);q([X(a,0,.16),X(e,0,.16),X(e,-.1,.16),X(a,-.1,.16)],[0,0,1],[1,1,.9,.9],[.72,.66,.58])}
 /* أول شارع قابل على يسار الداخل من شارع الملك عبدالعزيز: معارض الذهب ثم الصرافون. المفتاح: رقم المبنى_رقم الوجه، والقيم من الغرب إلى الشرق */
-const SPEC={'1622_2':['g0','g1','g2','g3'],'1622_1':[,,,'g2','s1'],'1622_3':['s0'],'1618_0':['g1','x0','x1','x2','x3'],'1611_0':['s2','g3','g0']},SPQ=[];let CURB=-1,CURE=-1,SPN=0;
+const SPEC={'1622_2':['g0','g1','g3'],'1618_0':['g1','x0','x1','x2','x3'],'1611_0':['s2','g3','g0']},SPQ=[];let CURB=-1,CURE=-1,SPN=0;
 const inGold=(x,y)=>x>-374&&x<-291&&y>-164+(x+388.5)*.0519;
 function buildGoldRow(H){const {P_,L,cyl,box,sm}=H,W=2048,HH=1024,[c,g]=cv(W,HH),[ec,eg]=cv(W/2,HH/2);
   // لوحات المحلات ولوح العملات وأوراق نقدية عامة بلا رموز حقيقية
@@ -103,7 +103,7 @@ let CURP=null,SHX=0;function roomFits(ax,ay,ux,uy,nx,ny,a,e){const p=CURP,n=p.le
 function shopBack(cx,cy,ax,ay,ux,uy,nx,ny,c0,w,kind,seed){const b=bin('shop',cx,cy),h=i=>{const v=Math.sin(seed*91.7+i*47.3)*43758.5;return v-Math.floor(v)},C=[[.55,.16,.06],[.62,.42,.08],[.30,.30,.12],[.42,.12,.10],[.10,.22,.34],[.66,.58,.44],[.16,.10,.07],[.12,.30,.22]],q=(s0,s1,z0,z1,c,k)=>{const X=(s,z)=>[ax+ux*s-nx*(DEP-.035),z,-(ay+uy*s-ny*(DEP-.035))],P=[X(s0,z0),X(s1,z0),X(s1,z1),X(s0,z1)];for(const i of[0,1,2,0,2,3]){b.p.push(...P[i]);b.u.push(0,.8);b.n.push(nx,0,-ny);b.c.push(c[0]*k,c[1]*k,c[2]*k)}};
   if(kind===3||kind===2){const N=13;for(let i=0;i<N;i++){const x=c0-w/2+.12+(w-.24)*i/N,c=kind===3?(h(i)<.55?[.62,.60,.56]:[.05,.05,.06]):C[h(i)*8|0];q(x,x+(w-.24)/N*.86,.55+h(i+30)*.25,2.35,c,.8)}return}
   for(let r=0;r<5;r++){const z=.42+r*.47;q(c0-w/2+.06,c0+w/2-.06,z-.035,z,[.20,.12,.07],.8);const N=8+(h(r)*5|0);for(let i=0;i<N;i++){const x=c0-w/2+.1+(w-.2)*i/N;q(x,x+(w-.2)/N*.84,z,z+.20+h(r*20+i)*.16,C[h(r*31+i*3)*8|0],.75)}}}
-function shopFront(gk,cx,cy,ax,ay,ux,uy,nx,ny,L,bays,go,ks,bw,nbr){const pm=gk==='g1'?'g1':'pl',oldS=gk==='g1',b0=bin(gk,cx,cy),w=OW*ks,wh=new T.Color(.86,.85,.83),pc=new T.Color(.86,.80,.70),X=(s,o)=>[ax+ux*s+nx*o,ay+uy*s+ny*o],
+function shopFront(gk,cx,cy,ax,ay,ux,uy,nx,ny,L,bays,go,ks,bw,nbr){const pm=gk==='g1'?'g1':'pl',oldS=gk==='g1',b0=bin(gk,cx,cy),w=OW*ks,wh=new T.Color(.86,.85,.83),pc=CURB===1622?new T.Color(.80,.56,.28):new T.Color(.86,.80,.70),X=(s,o)=>[ax+ux*s+nx*o,ay+uy*s+ny*o],
    strip=(s0,s1,z0,z1,g)=>{if(s1-s0<.01)return;const A=X(s0,0),B=X(s1,0);if(oldS){quad(b0,...A,...B,z0,z1,nx,ny,(g+s0/bw)/8,(g+s1/bw)/8,z0/GH,z1/GH,wh)}else quad(bin('pl',cx,cy),...A,...B,z0,z1,nx,ny,s0/3,s1/3,z0/3,z1/3,pc)};
   for(let b=0;b<bays;b++){const g=(Math.round(go*8)+b)%8,c0=(b+.5)*bw,s0=b*bw,s1=s0+bw,o0=c0-w/2,o1=c0+w/2;const g1=(g===0||g===7?4:g)-b;strip(s0,o0,0,GH,g1);strip(o1,s1,0,GH,g1);if((SPEC[CURB+'_'+CURE]||[])[b])quad(bin('pl',cx,cy),...X(o0,0),...X(o1,0),OH,GH,nx,ny,o0/3,o1/3,OH/3,GH/3,pc);else strip(o0,o1,OH,GH,g1);
     const closed_=(oldS?[1,0,0,1,0,1,1,0]:[1,0,0,0,0,1,0,1])[g]&&rnd()<.75||(b===0&&nbr),nof=!closed_&&!roomFits(ax,ay,ux,uy,nx,ny,o0,o1),closed=closed_||nof,y=ay+uy*c0,x=ax+ux*c0,ry=Math.atan2(nx,-ny),it=[x,0,y,ry,ks,rnd()],a=o0,e=o1,bb=bin(oldS?'st':'pl',cx,cy),D=closed?.34:.16;
