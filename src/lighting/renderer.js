@@ -1,5 +1,6 @@
 /* ---------- المشهد ---------- */
 let renderer;try{renderer=new T.WebGLRenderer({canvas:$('c'),antialias:!LITE&&devicePixelRatio<2,powerPreference:'high-performance'})}catch(e){$('hs').textContent='هذا الجهاز لا يدعم الرسم ثلاثي الأبعاد.';throw e}
+if(!renderer.capabilities.isWebGL2){const m='متصفحك قديم على هذه اللعبة. حدّث نظام الجهاز ثم أعد فتحها.';$('hs').textContent=m;throw new Error(m)}
 T.ShaderChunk.map_fragment=T.ShaderChunk.map_fragment.replace('texture2D( map, vUv )','texture2D( map, vUv, -.5 )'); // خامات أحدّ، والتنعيم الزمني يمنع لمعانها
 aniso=Math.min(LITE?2:8,renderer.capabilities.getMaxAnisotropy());
 renderer.debug.checkShaderErrors=!!window.__fast; // فحصها ينتظر كرت الشاشة ويقطّع الحركة، فيُترك للاختبار فقط

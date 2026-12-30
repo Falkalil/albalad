@@ -27,7 +27,7 @@ const CAP=34;function buildPeople(){
 }
 let birds;const bs=[],O=new T.Object3D(),HA={ph:0,w:0,r:0,yaw:0};
 // أقرب الناس للكاميرا (والبطل أولًا) لظل التماس في baked-gi.js
-const cpA=[];function feetAO(){cpA.length=0;const x=cam.position.x,z=cam.position.z,R2=LITE?60:200;for(const k in CREW){const c=CREW[k],M=c.m.instanceMatrix.array;for(let i=0;i<c.n;i++){const X=M[i*16+12],Z=M[i*16+14],d=(X-x)**2+(Z-z)**2;if(d<R2)cpA.push([d,X,M[i*16+13],Z])}}
+const cpA=[];function feetAO(){cpA.length=0;const x=cam.position.x,z=cam.position.z,R2=LITE?60:200;for(const k in CREW){const c=CREW[k],M=c.m.instanceMatrix.array;if(!M)continue;/* STUB: شخصية لم يصل ملفها بعد */for(let i=0;i<c.n;i++){const X=M[i*16+12],Z=M[i*16+14],d=(X-x)**2+(Z-z)**2;if(d<R2)cpA.push([d,X,M[i*16+13],Z])}}
   cpA.sort((a,b)=>a[0]-b[0]);let n=0;if(third&&!car&&!DRN)FTV[n++].set(P.x,RZ,-P.y,1);for(const q of cpA){if(n>=FTN)break;FTV[n++].set(q[1],q[2],q[3],1-clamp((Math.sqrt(q[0])-(LITE?5:10))/(LITE?2.7:4),0,1))}while(n<FTN)FTV[n++].set(0,-99,0,0)}
 function stepPeople(dt,t){
   for(const k in CREW){const c=CREW[k];c.n=0;if(c.gs)c.gs.array.fill(0)}const fx=-Math.sin(P.yaw),fy=Math.cos(P.yaw);

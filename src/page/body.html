@@ -33,6 +33,7 @@
 </div>
 <div class="ui" id="hold"><div><div class="d" style="font-size:34px">مشوار في البلد</div><span id="hs">نجهّز الخامات والناس…</span><div id="pb"><i></i></div></div></div>
 
+<script>window.addEventListener('error',function(e){var h=document.getElementById('hold'),s=document.getElementById('hs');if(!e.message||!h||h.hidden||/قديم|تعذر|لا يدعم/.test(s.textContent))return;s.textContent=/SyntaxError/.test(e.message)?'متصفحك قديم على هذه اللعبة. حدّث نظام الجهاز ثم أعد فتحها.':'تعذر بناء المشهد: '+e.message});</script>
 <script src="three.min.js"></script>
 <script src="world.js"></script>
 <script src="ring.js"></script>

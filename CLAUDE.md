@@ -20,6 +20,7 @@
 python3 tools/build.py              # src → index.html
 python3 tools/build.py --check      # هل index.html مطابق لـ src؟
 python3 tools/test/quick.py         # 4 مواقع وتقرير أخطاء، نحو 40 ثانية (--desk لمقاس الكمبيوتر)
+python3 tools/test/quick.py --ios      # وضع ذاكرة الآيفون (THRIFT في core/base.js). ولتجربة محرك سفاري نفسه: tools/test/extra/safari.py
 python3 tools/test/extra/who.py out     # الشخصيتان في كل الأوضاع، بعد أي تعديل في الشخصية
 python3 tools/work/hum/essam.py && python3 tools/pack.py p_essam   # إعادة بناء عصام (بعد unpack.py)، والاختيار في characters/choose.js
 python3 tools/test/extra/chase.py out   # مطاردات عصام بلاعب آلي (modes/chase.js، والحارس من tools/work/hum/guard.py)

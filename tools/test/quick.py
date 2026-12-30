@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """اختبار سريع: 4 مواقع ثابتة، صورة لكل موقع، وتقرير بالأخطاء. يخرج بالرمز 1 عند أي خطأ.
-  python3 tools/test/quick.py [--desk]     الصور في tools/out/"""
+  python3 tools/test/quick.py [--desk] [--ios]     الصور في tools/out/"""
 import functools,http.server,io,os,subprocess,sys,threading,time
 from playwright.sync_api import sync_playwright as PW
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));O=R+'/tools/out/';os.makedirs(O,exist_ok=True);E=[];t0=time.time()
@@ -23,7 +23,10 @@ with PW() as p:
     # حلقة الرسم موقوفة: نتقدم بالخطوات يدويًا فتكون النتيجة سريعة وثابتة
     g.add_init_script("window.requestAnimationFrame=f=>0;window.__fast=1;window.__nd=1")
     try:
-        g.goto(U+'index.html');g.wait_for_selector('#start:not([hidden])');g.wait_for_function('window.__late',polling=300);g.click('#go')
+        g.goto(U+'index.html'+('?ios' if '--ios' in sys.argv else ''));g.wait_for_selector('#start:not([hidden])');
+        # اللعب قبل وصول بقية الشخصيات: أي خطأ هنا يجمّد الشاشة عند من اتصاله بطيء (عطل 29.12-6)
+        if g.evaluate("()=>{const G=__g,L=!!window.__late;for(let i=0;i<5;i++)G.tick(.05,i*.05);return L}"):NOTE.append('اكتمل التحميل قبل فحص البداية، أعد التشغيل للتأكد')
+        g.wait_for_function('window.__late',polling=300);g.click('#go')
         for k,n,a,h in SPOTS:
             r=g.evaluate("""([n,a,h])=>{const G=__g,gl=G.renderer.getContext(),l=G.lm.find(l=>l.n===n)||G.lm.find(l=>l.n.includes(n));if(!l)return{e:'المعلم غير موجود: '+n};
               G.DAY.auto=false;G.setHour(h);G.jump(l);G.P.yaw+=a;for(let i=0;i<20;i++)G.tick(.05,i*.05);while(gl.getError());for(let i=0;i<3;i++)G.rend();
